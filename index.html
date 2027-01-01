@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="color-scheme" content="only light"/>
+<meta name="theme-color" content="#ffffff"/>
+<title>PADHAI POINT | Digital Classroom</title>
+<meta name="robots" content="index, follow"/>
+<style>
+:root{
+  --primary:#2563eb;--primary-dark:#1d4ed8;--primary-soft:rgba(37,99,235,.12);
+  --header-grad:linear-gradient(135deg,#1e1b4b 0%,#1d4ed8 55%,#0e7490 100%);
+  --bg:#ffffff;--card:#ffffff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;
+  --success:#16a34a;--danger:#dc2626;
+  --badge-bg:#eff6ff;--badge-text:#1d4ed8;
+  --badge-teacher-bg:#f3e8ff;--badge-teacher-text:#6b21a8;
+  --badge-work-bg:#fef3c7;--badge-work-text:#92400e;
+  --notice-bg:#fef3c7;--notice-text:#92400e;--notice-border:#fcd34d;--notice-accent:#f59e0b;
+  --work-bg:#fffbeb;--work-text:#451a03;--work-border:#fcd34d;--work-title:#92400e;
+  --correct-bg:#dcfce7;--correct-text:#14532d;--wrong-bg:#fee2e2;--wrong-text:#7f1d1d;
+  --app-font:system-ui,-apple-system,sans-serif;--base-size:16px
+}
+:root[data-theme="emerald"]{
+  --primary:#059669;--primary-dark:#047857;--primary-soft:rgba(5,150,105,.12);
+  --header-grad:linear-gradient(135deg,#064e3b 0%,#059669 55%,#0d9488 100%);
+  --bg:#ffffff;--card:#ffffff;--badge-bg:#d1fae5;--badge-text:#065f46
+}
+:root[data-theme="royal"]{
+  --primary:#7c3aed;--primary-dark:#6d28d9;--primary-soft:rgba(124,58,237,.12);
+  --header-grad:linear-gradient(135deg,#2e1065 0%,#6d28d9 55%,#db2777 100%);
+  --bg:#ffffff;--card:#ffffff;--badge-bg:#ede9fe;--badge-text:#5b21b6
+}
+:root[data-theme="sunset"]{
+  --primary:#ea580c;--primary-dark:#c2410c;--primary-soft:rgba(234,88,12,.12);
+  --header-grad:linear-gradient(135deg,#7c2d12 0%,#ea580c 55%,#d97706 100%);
+  --bg:#ffffff;--card:#ffffff;--badge-bg:#ffedd5;--badge-text:#9a3412
+}
+*{box-sizing:border-box;font-family:var(--app-font)}
+html{
+  font-size:var(--base-size);
+  background:#ffffff !important;
+  color-scheme:only light;
+  forced-color-adjust:none;
+}
+body{
+  margin:0;
+  background:#ffffff !important;
+  background-color:#ffffff !important;
+  color:#0f172a !important;
+  font-weight:700;
+  line-height:1.55;
+  padding-bottom:65px;
+  -webkit-text-fill-color:#0f172a;
+  forced-color-adjust:none;
+}
+@media(prefers-color-scheme:dark){
+  html,body{background:#ffffff !important;color:#0f172a !important}
+  input,select,textarea,.card{background:#ffffff !important;color:#0f172a !important;-webkit-text-fill-color:#0f172a !important}
+}
+header{background:var(--header-grad);color:#fff;padding:1.5rem 3.75rem 1.35rem;text-align:center;border-radius:0 0 26px 26px;box-shadow:0 8px 24px rgba(15,23,42,.16);position:relative}
+.menu-toggle{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.38);color:#fff;font-size:1.35rem;font-weight:900;cursor:pointer;z-index:80}
+.student-sidebar{position:fixed;top:0;left:0;height:100%;width:300px;max-width:86vw;background:#ffffff;border-right:1px solid var(--border);box-shadow:6px 0 26px rgba(15,23,42,.22);padding:1rem 1rem 2.5rem;overflow-y:auto;z-index:95;transform:translateX(-108%);visibility:hidden;pointer-events:none;transition:transform .25s,visibility .25s}
+.student-sidebar.open{transform:translateX(0);visibility:visible;pointer-events:auto}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(15,23,42,.5);opacity:0;visibility:hidden;pointer-events:none;z-index:90}
+.sidebar-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:.75rem;margin-bottom:.9rem;border-bottom:1px solid var(--border);font-weight:900;font-size:1.05rem}
+.sidebar-close{background:#fff;border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;text-align:center;line-height:32px;font-weight:900}
+.sidebar-section{margin-bottom:1.35rem}
+.sidebar-theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.sidebar-theme-grid .theme-btn{padding:.6rem .4rem;font-size:.8rem;font-weight:800}
+.sidebar-done{width:100%;display:block;text-align:center;font-weight:800}
+.sidebar-divider{border:none;border-top:1px solid var(--border);margin:1rem 0}
+.sidebar-nav{display:flex;flex-direction:column;gap:.45rem}
+.sidebar-nav button{width:100%;text-align:left;padding:.68rem .85rem;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:800;font-size:.92rem;cursor:pointer}
+.sidebar-nav button:hover,.sidebar-nav button.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.header-pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#e0f2fe;font-size:.75rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:.28rem .8rem;border-radius:999px;margin-bottom:.45rem}
+header h1{margin:0;font-size:2.05rem;font-weight:900;letter-spacing:.3px;text-transform:uppercase;background:linear-gradient(to right,#fff,#bae6fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.tagline-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 1rem}
+.tagline-chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#f8fafc;font-size:.8rem;font-weight:800;padding:.24rem .7rem;border-radius:999px}
+.mode-switch{display:inline-flex;flex-wrap:wrap;justify-content:center;background:rgba(15,23,42,.35);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px;gap:4px}
+.mode-btn{display:inline-block;margin:0;color:#e2e8f0;padding:.5rem 1.1rem;border-radius:999px;font-size:.9rem;font-weight:800;cursor:pointer;border:none;background:transparent}
+.mode-btn.active{background:#fff;color:#1e1b4b;box-shadow:0 2px 8px rgba(0,0,0,.18);font-weight:900}
+#studentView,#settingsView{display:none}
+#teacherView{display:block}
+.container{max-width:1150px;margin:1.25rem auto;padding:0 1rem 3rem}
+.card{background:#ffffff;border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:1rem;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.notice-banner{background:var(--notice-bg);color:var(--notice-text);border:1px solid var(--notice-border);border-left:4px solid var(--notice-accent);padding:.85rem 1rem;border-radius:12px;margin-bottom:1rem;font-weight:800;font-size:.95rem}
+h1,h2,h3{font-weight:900;letter-spacing:.2px}
+h2,h3{margin-top:0}
+p{font-weight:700}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem}
+.filters-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-bottom:1rem}
+.filters-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.6rem;margin-bottom:1rem}
+@media(max-width:760px){.filters-4{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.filters-4{grid-template-columns:1fr}}
+@media(max-width:600px){.filters-3{grid-template-columns:1fr}}
+label.field-lbl{display:block;font-size:.88rem;font-weight:800;margin-bottom:.32rem;color:var(--muted)}
+input,select,textarea{
+  width:100%;padding:.68rem;border:1px solid var(--border);border-radius:8px;
+  font-size:.96rem;font-weight:800;margin-bottom:.85rem;
+  background:#ffffff !important;color:#0f172a !important;
+  -webkit-text-fill-color:#0f172a !important;
+}
+#studentNameInput{text-transform:uppercase}
+input::placeholder,textarea::placeholder{font-weight:700;color:#64748b}
+input:disabled,select:disabled,textarea:disabled{background:#f8fafc !important;color:#475569 !important;font-weight:800;cursor:not-allowed}
+.btn{background:var(--primary);color:#fff;border:none;padding:.68rem 1.15rem;border-radius:8px;font-weight:900;cursor:pointer;font-size:.96rem;text-decoration:none;display:inline-block}
+.btn-outline{background:#fff;color:var(--text);border:1.5px solid var(--border);padding:.58rem 1.05rem;border-radius:8px;font-weight:800;cursor:pointer;font-size:.92rem;text-decoration:none;display:inline-block}
+.btn-outline:disabled{opacity:.5;cursor:not-allowed}
+.btn-danger{background:var(--danger);color:#fff;border:none;padding:.5rem .85rem;border-radius:6px;cursor:pointer;font-weight:800;font-size:.88rem}
+.btn-link{background:none;border:none;color:var(--primary);font-weight:800;cursor:pointer;padding:0;margin-top:.75rem;font-size:.9rem;text-decoration:underline}
+.topic-item{border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:.75rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;cursor:pointer;background:#fff}
+.topic-item:hover{border-color:var(--primary)}
+.topic-main{display:flex;align-items:center;gap:.75rem;min-width:0;flex:1}
+.topic-thumb{width:56px;height:56px;border-radius:8px;object-fit:cover;border:1.5px solid var(--border);flex:0 0 auto;background:#f8fafc}
+.topic-actions{display:flex;gap:.4rem;align-items:center;flex-shrink:0}
+.badge{display:inline-block;background:var(--badge-bg);color:var(--badge-text);font-size:.77rem;font-weight:800;padding:.22rem .58rem;border-radius:6px;margin-right:.35rem;margin-bottom:.25rem}
+.badge-teacher{background:var(--badge-teacher-bg);color:var(--badge-teacher-text)}
+.badge-work{background:var(--badge-work-bg);color:var(--badge-work-text)}
+.badge-contact{background:var(--badge-bg);color:var(--badge-text)}
+.badge-pic{background:#e0f2fe;color:#0369a1}
+.badge-pdf{background:#fee2e2;color:#b91c1c}
+.badge-sec{background:#f0fdf4;color:#166534}
+.lesson-body{white-space:pre-wrap;background:#fff;padding:1rem;border-radius:8px;border:1px solid var(--border);margin:1rem 0;font-weight:700;font-size:1rem;overflow-wrap:break-word;word-break:break-word}
+.topic-image-box{margin:1rem 0;padding:.65rem;border:1.5px solid var(--border);border-radius:12px;background:#fff;text-align:center}
+.topic-image-box img{max-width:100%;max-height:420px;border-radius:8px;object-fit:contain;display:block;margin:0 auto}
+.topic-image-caption{font-size:.84rem;color:var(--muted);font-weight:800;margin-top:.4rem}
+.topic-pdf-box{margin:1rem 0;padding:1rem;border:1.5px solid #fecaca;border-left:6px solid #dc2626;border-radius:12px;background:#fff5f5}
+.topic-pdf-title{font-weight:900;color:#991b1b;margin-bottom:.65rem;display:block;font-size:1.02rem}
+.pdf-action-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.75rem}
+.pdf-frame-wrap{width:100%;border:1.5px solid #fca5a5;border-radius:8px;overflow:hidden;background:#fff}
+.pdf-frame-wrap iframe{width:100%;height:460px;border:none;display:block}
+.img-preview-wrap,.pdf-preview-wrap{margin-top:.4rem;margin-bottom:.85rem;padding:.65rem;border:1.5px dashed var(--border);border-radius:10px;background:#f8fafc;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.img-preview-wrap img{max-width:180px;max-height:130px;border-radius:8px;border:1px solid var(--border);object-fit:contain;background:#fff}
+.work-box{background:var(--work-bg);color:var(--work-text);border:1.5px solid var(--work-border);border-left:6px solid var(--notice-accent);padding:1.15rem 1.25rem;border-radius:10px;margin:1.15rem 0;width:100%;max-width:100%;font-size:1.08rem;font-weight:800;line-height:1.65;overflow-wrap:break-word;word-break:break-word}
+.work-box-title{font-weight:900;color:var(--work-title);margin-bottom:.55rem;display:block;font-size:1.05rem}
+#viewWorkText{white-space:pre-wrap;font-size:1.08rem;line-height:1.65;font-weight:800}
+.quiz-option{display:block;width:100%;text-align:left;padding:.68rem .95rem;margin-bottom:.5rem;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);cursor:pointer;font-size:.96rem;font-weight:800}
+.quiz-option.selected{border-color:var(--primary);background:var(--primary-soft);font-weight:900}
+.quiz-option.correct{border-color:var(--success);background:var(--correct-bg);color:var(--correct-text);font-weight:900}
+.quiz-option.wrong{border-color:var(--danger);background:var(--wrong-bg);color:var(--wrong-text);font-weight:900}
+.q-builder-box{background:#fff;border:1px dashed var(--muted);padding:.9rem;border-radius:8px;margin-bottom:.85rem}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin-bottom:1rem}
+.theme-btn{border:2px solid var(--border);border-radius:10px;padding:.68rem;cursor:pointer;font-weight:800;font-size:.88rem;text-align:center;background:#fff;color:var(--text)}
+.theme-btn.active{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.hidden{display:none!important}
+.msg{font-size:.92rem;font-weight:800;margin-top:.5rem}
+.lb-box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;margin-top:.6rem}
+.lb-row{display:flex;align-items:center;gap:.6rem;padding:.5rem .55rem;border-radius:8px;margin-bottom:.35rem;background:#fff;border:1px solid var(--border);font-size:.94rem;font-weight:800}
+.lb-rank{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82rem;background:var(--primary-soft);color:var(--primary);flex:0 0 auto}
+.lb-rank.gold{background:#fef3c7;color:#b45309}.lb-rank.silver{background:#e2e8f0;color:#475569}.lb-rank.bronze{background:#fce7f3;color:#9d174d}
+.lb-name{flex:1;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-meta{font-size:.78rem;color:var(--muted);font-weight:800;margin-left:.25rem}
+.lb-score{font-weight:900;color:var(--primary);white-space:nowrap}
+footer{text-align:center;color:var(--muted);font-weight:800;font-size:.9rem;padding:1rem;line-height:1.6}
+.dev-credit{display:block;font-weight:900;color:var(--primary);font-size:.88rem;margin-top:.2rem}
+
+/* Share UI styling */
+.share-box{
+  background:#eff6ff;
+  border:1.5px solid #bfdbfe;
+  border-radius:12px;
+  padding:.9rem 1rem;
+  margin-bottom:1rem;
+}
+.share-link-pill{
+  display:block;
+  width:100%;
+  background:#fff;
+  border:1.5px solid #93c5fd;
+  border-radius:8px;
+  padding:.55rem .7rem;
+  font-size:.86rem;
+  font-weight:800;
+  color:#1d4ed8;
+  word-break:break-all;
+  margin:.45rem 0 .65rem;
+  text-decoration:none;
+}
+.share-btn-row{display:flex;gap:.45rem;flex-wrap:wrap}
+.btn-whatsapp{
+  background:#16a34a;color:#fff;border:none;padding:.58rem 1rem;
+  border-radius:8px;font-weight:900;font-size:.92rem;cursor:pointer;
+  text-decoration:none;display:inline-block;
+}
+.notice-top-card{border-left:6px solid var(--notice-accent);background:#fffdf5}
+.notice-item{
+  background:var(--notice-bg);color:var(--notice-text);
+  border:1px solid var(--notice-border);border-left:4px solid var(--notice-accent);
+  padding:.75rem .9rem;border-radius:10px;margin-bottom:.55rem;font-weight:800;
+}
+.notice-item-meta{font-size:.78rem;color:#78350f;font-weight:800;margin-top:.25rem;display:block}
+
+/* ===== DESKTOP 2 BOXES IN ONE LINE (≥ 820px) ===== */
+@media(min-width:820px){
+  header{
+    padding:1.5rem 4rem 1.4rem;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+    text-align:left;
+  }
+  .header-left-desktop{display:flex;flex-direction:column;align-items:flex-start}
+  .tagline-chips{justify-content:flex-start;margin:.35rem 0 0}
+  .mode-switch{margin:0}
+  .container{max-width:1150px;padding:0 1.5rem 3rem}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem;align-items:start}
+  .sidebar-section-title{font-size:.8rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:900;margin-bottom:.45rem}
+}
+@media(max-width:819px){
+  .header-left-desktop{display:flex;flex-direction:column;align-items:center}
+  .grid-2{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+<button type="button" class="menu-toggle" onclick="openSidebar()" title="Open Menu">☰</button>
+<div class="header-left-desktop">
+  <div class="header-pill" id="headerPillDisplay">🎓 Smart Digital Classroom</div>
+  <h1 id="headerTitleDisplay">PADHAI POINT</h1>
+  <div class="tagline-chips"><span>📖 Read Lessons</span><span>🖼️ Pictures</span><span>📄 PDF Notes</span><span>🏆 Quizzes</span></div>
+</div>
+<div class="mode-switch">
+  <button type="button" class="mode-btn active" id="btnTeacher" onclick="switchTab('teacher')">👩‍🏫 Teacher</button>
+  <button type="button" class="mode-btn" id="btnStudent" onclick="switchTab('student')">👨‍🎓 Student</button>
+</div>
+</header>
+
+<aside id="studentSidebar" class="student-sidebar">
+<div class="sidebar-head">
+  <span id="sidebarAppName">☰ PADHAI POINT</span>
+  <button type="button" class="sidebar-close" onclick="closeSidebar()">✕</button>
+</div>
+
+<div class="sidebar-section">
+  <div class="sidebar-section-title">Navigation</div>
+  <div class="sidebar-nav">
+    <button type="button" id="navTeacherBtn" class="active" onclick="switchTab('teacher')">👩‍🏫 1. Teacher Module</button>
+    <button type="button" id="navStudentBtn" onclick="switchTab('student')">👨‍🎓 2. Student Module</button>
+    <button type="button" id="navSettingsBtn" onclick="switchTab('settings')">⚙️ 3. App Settings</button>
+  </div>
+</div>
+
+<!-- Share section ONLY in Menu Bar / Sidebar -->
+<div class="sidebar-section">
+  <div class="sidebar-section-title">🔗 Share with Others</div>
+  <div class="share-box" style="margin-bottom:0">
+    <a class="share-link-pill" href="https://padhai-point.github.io/padhaipoint.github/" target="_blank" rel="noopener">https://padhai-point.github.io/padhaipoint.github/</a>
+    <div class="share-btn-row">
+      <button type="button" class="btn" style="padding:.55rem .85rem;font-size:.88rem" onclick="shareApp()">🔗 Share</button>
+      <button type="button" class="btn-outline" style="padding:.55rem .85rem;font-size:.88rem" onclick="copyShareLink()">📋 Copy Link</button>
+      <a class="btn-whatsapp" style="padding:.55rem .85rem;font-size:.88rem" href="https://wa.me/?text=Join%20PADHAI%20POINT%20Digital%20Classroom%3A%20https%3A%2F%2Fpadhai-point.github.io%2Fpadhaipoint.github%2F" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+    <div id="sidebarShareMsg" class="msg" style="color:var(--success)"></div>
+  </div>
+</div>
+
+<hr class="sidebar-divider"/>
+
+<div class="sidebar-section">
+  <label class="field-lbl">🎨 Color Theme</label>
+  <div class="theme-grid sidebar-theme-grid">
+    <div class="theme-btn active" data-theme="default" onclick="selectThemeFromSidebar('default')"><span class="swatch" style="background:#2563eb"></span>Ocean</div>
+    <div class="theme-btn" data-theme="emerald" onclick="selectThemeFromSidebar('emerald')"><span class="swatch" style="background:#059669"></span>Emerald</div>
+    <div class="theme-btn" data-theme="royal" onclick="selectThemeFromSidebar('royal')"><span class="swatch" style="background:#7c3aed"></span>Royal</div>
+    <div class="theme-btn" data-theme="sunset" onclick="selectThemeFromSidebar('sunset')"><span class="swatch" style="background:#ea580c"></span>Sunset</div>
+  </div>
+</div>
+
+<div class="sidebar-section">
+  <label class="field-lbl" for="sbFontFamily">✒️ Font Style</label>
+  <select id="sbFontFamily" onchange="applySidebarSettings()">
+    <option value="system-ui, -apple-system, sans-serif">Modern Clean (Default)</option>
+    <option value="Georgia, 'Times New Roman', serif">Classic Book Serif</option>
+    <option value="'Trebuchet MS', Helvetica, sans-serif">Friendly Rounded Sans</option>
+    <option value="'Courier New', monospace">Clear Typewriter Mono</option>
+  </select>
+  <label class="field-lbl" for="sbFontSize">🔠 Text Size</label>
+  <select id="sbFontSize" onchange="applySidebarSettings()">
+    <option value="14px">Small (Compact)</option>
+    <option value="16px">Medium (Default)</option>
+    <option value="18px">Large (Easy Reading)</option>
+    <option value="20px">Extra Large</option>
+  </select>
+</div>
+
+<button type="button" class="btn sidebar-done" onclick="closeSidebar()">Done</button>
+</aside>
+
+<div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<div class="container">
+<div id="globalNoticeBanner" class="notice-banner hidden"></div>
+
+<!-- TEACHER VIEW (1ST MODULE) -->
+<div id="teacherView">
+  <div id="teacherSetupCard" class="card">
+    <h2>👩‍🏫 Create Teacher Profile &amp; Password</h2>
+    <p style="color:var(--muted)">Set up your teacher name and personal password so you can upload lessons, pictures, PDFs, notices, and assign work.</p>
+    <label class="field-lbl" for="setupTeacherName">Your Teacher Name</label>
+    <input type="text" id="setupTeacherName" placeholder="e.g., MR. SHARMA / MS. FATIMA"/>
+    <label class="field-lbl" for="setupTeacherContact">Contact Number (Optional)</label>
+    <input type="tel" id="setupTeacherContact" placeholder="e.g., 98765 43210" maxlength="20"/>
+    <label class="field-lbl" for="setupPasswordInput">Create Password (min. 4 characters)</label>
+    <input type="password" id="setupPasswordInput" placeholder="Enter your password"/>
+    <label class="field-lbl" for="confirmPasswordInput">Confirm Password</label>
+    <input type="password" id="confirmPasswordInput" placeholder="Re-enter your password"/>
+    <button type="button" class="btn" onclick="createTeacherProfile()">Save &amp; Open Teacher Panel</button>
+    <div id="teacherSetupMsg" class="msg" style="color:var(--danger)"></div>
+  </div>
+
+  <div id="teacherLoginCard" class="card hidden">
+    <h2>👩‍🏫 Teacher Login</h2>
+    <p id="welcomeBackTeacher" style="color:var(--muted)">Enter your teacher password to assign topics, pictures, PDFs, notices, homework, and quizzes.</p>
+    <label class="field-lbl" for="teacherPasswordInput">Enter Your Password</label>
+    <input type="password" id="teacherPasswordInput" placeholder="Enter your teacher password"/>
+    <button type="button" class="btn" onclick="verifyTeacherPassword()">Unlock Teacher Panel</button>
+    <div id="teacherAuthMsg" class="msg" style="color:var(--danger)"></div>
+    <div><button type="button" class="btn-link" onclick="showRecoveryBox()">Forgot Password? Reset with Master Recovery Code</button></div>
+  </div>
+
+  <div id="teacherRecoveryCard" class="card hidden">
+    <h2>Reset Teacher Account</h2>
+    <label class="field-lbl" for="masterCodeInput">Master Recovery Code</label>
+    <input type="password" id="masterCodeInput" placeholder="Enter Master Recovery Code"/>
+    <label class="field-lbl" for="resetTeacherName">Teacher Name</label>
+    <input type="text" id="resetTeacherName" placeholder="Enter teacher name"/>
+    <label class="field-lbl" for="resetTeacherContact">Contact Number (Optional)</label>
+    <input type="tel" id="resetTeacherContact" placeholder="e.g., 98765 43210" maxlength="20"/>
+    <label class="field-lbl" for="resetNewPassword">New Teacher Password</label>
+    <input type="password" id="resetNewPassword" placeholder="Enter new password (min. 4 characters)"/>
+    <div style="display:flex;gap:.5rem">
+      <button type="button" class="btn" onclick="resetWithMasterCode()">Reset Account</button>
+      <button type="button" class="btn-outline" onclick="cancelRecovery()">Cancel</button>
+    </div>
+    <div id="recoveryMsg" class="msg" style="color:var(--danger)"></div>
+  </div>
+
+  <div id="teacherDashboard" class="hidden">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <div>
+        <strong id="activeTeacherLabel">Teacher Mode Active</strong>
+        <div style="font-size:.87rem;color:var(--muted);font-weight:700">Topics, pictures, PDFs, notices &amp; assigned work sync automatically for students.</div>
+      </div>
+      <button type="button" class="btn-outline" onclick="lockTeacher()">Lock / Log out</button>
+    </div>
+
+    <div class="card">
+      <h3>Update Teacher Name, Contact or Password</h3>
+      <div class="filters-3">
+        <div><label class="field-lbl">Teacher Name</label><input type="text" id="editTeacherName" placeholder="Teacher name" style="margin-bottom:0"/></div>
+        <div><label class="field-lbl">Contact Number (Optional)</label><input type="tel" id="editTeacherContact" placeholder="e.g., 98765 43210" maxlength="20" style="margin-bottom:0"/></div>
+        <div><label class="field-lbl">New Password (optional)</label><input type="password" id="newTeacherPassword" placeholder="Leave blank to keep current" style="margin-bottom:0"/></div>
+      </div>
+      <button type="button" class="btn" onclick="updateTeacherProfile()">Save Profile Changes</button>
+      <div id="passChangeMsg" class="msg" style="color:var(--success)"></div>
+    </div>
+
+    <!-- Two boxes in one line on desktop -->
+    <div class="grid-2">
+      <!-- Box 1: Topic Form -->
+      <div class="card" id="topicFormCard">
+        <h2 id="topicFormHeading">Add Topic, Picture, PDF, Work &amp; Quiz</h2>
+        <label class="field-lbl">Topic title</label>
+        <input type="text" id="topicTitle" placeholder="e.g., PARTS OF A PLANT"/>
+        <div class="filters-3">
+          <div><label class="field-lbl" for="topicClass">Class</label><select id="topicClass"></select></div>
+          <div><label class="field-lbl" for="topicSection">Section</label><select id="topicSection"></select></div>
+          <div><label class="field-lbl" for="topicSubject">Subject</label><select id="topicSubject"></select></div>
+        </div>
+
+        <!-- Topic Picture -->
+        <label class="field-lbl" for="topicImageFile">🖼️ Topic Picture (Help students understand visually)</label>
+        <input type="file" id="topicImageFile" accept="image/*" onchange="handleTopicImageFile(event)" style="padding:.4rem"/>
+        <label class="field-lbl" for="topicImageUrl">Or paste Image URL (Optional)</label>
+        <input type="text" id="topicImageUrl" placeholder="https://example.com/picture.jpg" oninput="handleTopicImageUrlInput()"/>
+        <div id="topicImagePreviewWrap" class="img-preview-wrap hidden">
+          <img id="topicImagePreview" alt="Topic preview"/>
+          <button type="button" class="btn-danger" onclick="removeTopicImage()">Remove Picture</button>
+        </div>
+
+        <!-- Topic PDF -->
+        <label class="field-lbl" for="topicPdfFile">📄 Topic PDF File (Optional — notes/book pages)</label>
+        <input type="file" id="topicPdfFile" accept="application/pdf,.pdf" onchange="handleTopicPdfFile(event)" style="padding:.4rem"/>
+        <label class="field-lbl" for="topicPdfUrl">Or paste PDF URL (Google Drive / Supabase Storage / Direct link)</label>
+        <input type="text" id="topicPdfUrl" placeholder="https://example.com/lesson-notes.pdf" oninput="handleTopicPdfUrlInput()"/>
+        <div id="topicPdfPreviewWrap" class="pdf-preview-wrap hidden">
+          <strong id="topicPdfPreviewLabel" style="color:#991b1b">📄 PDF Attached</strong>
+          <a id="topicPdfOpenLink" class="btn-outline" href="#" target="_blank" rel="noopener">Preview PDF</a>
+          <button type="button" class="btn-danger" onclick="removeTopicPdf()">Remove PDF</button>
+        </div>
+
+        <label class="field-lbl">Lesson / reading material</label>
+        <textarea id="topicBody" rows="4" placeholder="Write the lesson explanation for students to read..."></textarea>
+        <label class="field-lbl">Assign Work / Homework (Optional)</label>
+        <textarea id="topicWork" rows="3" placeholder="e.g., Write 5 examples in your notebook and summarize this lesson in your own words..."></textarea>
+        <h3>Quiz Questions (Optional)</h3>
+        <div id="quizBuilderList"></div>
+        <button type="button" class="btn-outline" onclick="addQuestionField()">+ Add Quiz Question</button>
+        <div style="margin-top:1.25rem;display:flex;gap:.5rem;flex-wrap:wrap">
+          <button type="button" class="btn" id="publishBtn" onclick="publishTopic()">Publish &amp; Assign</button>
+          <button type="button" class="btn-outline hidden" id="cancelEditBtn" onclick="cancelEditTopic()">Cancel Edit</button>
+          <button type="button" class="btn-outline" onclick="clearTopicForm()">Clear</button>
+        </div>
+        <div id="publishMsg" class="msg"></div>
+      </div>
+
+      <!-- Box 2: All Assigned Topics -->
+      <div class="card">
+        <h2>All Assigned Topics</h2>
+        <div id="teacherTopicsList"></div>
+      </div>
+    </div>
+
+    <!-- Teacher Class Announcements / Notices Manager -->
+    <div class="card" id="teacherNoticeCard">
+      <h2>📢 Class Announcements / Notices</h2>
+      <p style="color:var(--muted);margin-top:-.3rem;font-size:.9rem">
+        Select <strong>Class</strong> and <strong>Section</strong> to publish a notice. Students will see it at the top of their Student Module after selecting the same Class and Section.
+      </p>
+      <div class="filters-3">
+        <div>
+          <label class="field-lbl" for="noticeClass">Notice Class</label>
+          <select id="noticeClass"></select>
+        </div>
+        <div>
+          <label class="field-lbl" for="noticeSection">Notice Section</label>
+          <select id="noticeSection"></select>
+        </div>
+        <div>
+          <label class="field-lbl" for="noticeText">Notice Text</label>
+          <input type="text" id="noticeText" placeholder="e.g., Maths test on Friday"/>
+        </div>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem">
+        <button type="button" class="btn" onclick="publishNotice()">Publish Notice</button>
+        <button type="button" class="btn-outline" onclick="loadTopicsFromCloud()">↻ Refresh Notices</button>
+      </div>
+      <div id="noticeMsg" class="msg"></div>
+      <div id="teacherNoticeList" class="lb-box"><p style="color:var(--muted);margin:0">No notices published yet.</p></div>
+    </div>
+
+    <!-- Teacher Leaderboard View & Delete -->
+    <div class="card" id="teacherLeaderboardCard">
+      <h2>🏆 Teacher Leaderboard &amp; Delete Manager</h2>
+      <p style="color:var(--muted);margin-top:-.3rem;font-size:.9rem">
+        Select <strong>Class</strong> and <strong>Subject</strong> to view the leaderboard. Optionally filter by Section. Teachers can delete their own leaderboard, filtered scores, or the entire leaderboard.
+      </p>
+      <div class="filters-3">
+        <div>
+          <label class="field-lbl" for="tLbClass">Select Class</label>
+          <select id="tLbClass" onchange="renderTeacherLeaderboard()"></select>
+        </div>
+        <div>
+          <label class="field-lbl" for="tLbSubject">Select Subject</label>
+          <select id="tLbSubject" onchange="renderTeacherLeaderboard()"></select>
+        </div>
+        <div>
+          <label class="field-lbl" for="tLbSection">Select Section (Optional)</label>
+          <select id="tLbSection" onchange="renderTeacherLeaderboard()"></select>
+        </div>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem">
+        <button type="button" class="btn-danger" onclick="deleteTeacherOwnLeaderboard()">Delete My Own Leaderboard</button>
+        <button type="button" class="btn-danger" onclick="deleteFilteredLeaderboard()">Delete Filtered Scores</button>
+        <button type="button" class="btn-danger" onclick="clearAllLeaderboard()">Delete Entire Leaderboard</button>
+      </div>
+      <div id="teacherLbMsg" class="msg"></div>
+      <div id="teacherLbSummary" class="lb-box"><p style="color:var(--muted);margin:0">📌 Please select Class and Subject to view the leaderboard.</p></div>
+      <h3 style="margin-top:1rem">Individual Student Scores</h3>
+      <div id="teacherScoresList" class="lb-box"><p style="color:var(--muted);margin:0">📌 Please select Class and Subject to view scores.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT VIEW (2ND MODULE) -->
+<div id="studentView">
+
+  <!-- IMPORTANT ANNOUNCEMENTS AT TOP OF STUDENT MODULE -->
+  <div class="card notice-top-card" id="studentNoticeCard">
+    <h2>📢 Important Announcements / Class Notices</h2>
+    <div class="filters-3">
+      <div>
+        <label class="field-lbl" for="studentNoticeClass">Select Class for Notices</label>
+        <select id="studentNoticeClass" onchange="syncStudentClassFromNotice()"></select>
+      </div>
+      <div>
+        <label class="field-lbl" for="studentNoticeSection">Select Section for Notices</label>
+        <select id="studentNoticeSection" onchange="syncStudentSectionFromNotice()"></select>
+      </div>
+    </div>
+    <div id="studentNoticeBanner" class="notice-banner hidden"></div>
+    <div id="studentNoticeList"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">👤 Your Name</h3>
+    <p style="color:var(--muted);margin-top:0;font-size:.88rem">This name is shown on the quiz leaderboard for all students.</p>
+    <div style="display:flex;gap:.5rem;align-items:flex-start;flex-wrap:wrap">
+      <input type="text" id="studentNameInput" placeholder="e.g., AISHA BHATTI" maxlength="30" style="flex:1;min-width:180px;margin-bottom:0;text-transform:uppercase"/>
+      <button type="button" class="btn" onclick="saveStudentName()">Save Name</button>
+    </div>
+    <div id="studentNameMsg" class="msg" style="color:var(--success)"></div>
+  </div>
+
+  <!-- Two boxes in one line on desktop -->
+  <div class="grid-2">
+    <div class="card" id="studentTopicListCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem">
+        <h2 style="margin:0">Topics &amp; Assigned Work</h2>
+        <button type="button" class="btn-outline" onclick="loadTopicsFromCloud()">↻ Refresh</button>
+      </div>
+      <p style="color:var(--muted);margin-top:0">Filter by Class, Section, Subject, or Teacher to read lessons with pictures, PDFs, complete assigned work, and take quizzes.</p>
+      <div class="filters-4">
+        <div><label class="field-lbl" for="filterClass">Class</label><select id="filterClass" onchange="onTopicFilterClassChange()"></select></div>
+        <div><label class="field-lbl" for="filterSection">Section</label><select id="filterSection" onchange="onTopicFilterSectionChange()"></select></div>
+        <div><label class="field-lbl" for="filterSubject">Subject</label><select id="filterSubject" onchange="renderStudentTopics()"></select></div>
+        <div><label class="field-lbl" for="filterTeacher">Teacher</label><select id="filterTeacher" onchange="renderStudentTopics()"><option value="all">All teachers</option></select></div>
+      </div>
+      <div id="topicsContainer"><p style="color:var(--muted)">Loading topics...</p></div>
+    </div>
+
+    <div class="card" id="subjectLbCard">
+      <h2>🏆 Subject-wise Leaderboard</h2>
+      <p style="color:var(--muted);margin-top:-.3rem;font-size:.88rem">Select <strong>Class</strong> and <strong>Subject</strong> to show the leaderboard. Section filter is optional.</p>
+      <div class="filters-3">
+        <div><label class="field-lbl" for="lbFilterClass">Select Class</label><select id="lbFilterClass" onchange="renderSubjectLeaderboard()"></select></div>
+        <div><label class="field-lbl" for="lbFilterSubject">Select Subject</label><select id="lbFilterSubject" onchange="renderSubjectLeaderboard()"></select></div>
+        <div><label class="field-lbl" for="lbFilterSection">Select Section (Optional)</label><select id="lbFilterSection" onchange="renderSubjectLeaderboard()"></select></div>
+      </div>
+      <div id="subjectLeaderboardList" class="lb-box"><p style="color:var(--muted);margin:0">📌 Please select Class and Subject to view the leaderboard.</p></div>
+    </div>
+  </div>
+
+  <div id="studentLessonCard" class="card hidden">
+    <button type="button" class="btn-outline" onclick="closeLesson()">← Back to topics</button>
+    <div style="margin-top:1rem">
+      <span id="viewBadgeClass" class="badge"></span>
+      <span id="viewBadgeSubject" class="badge"></span>
+      <span id="viewBadgeTeacher" class="badge badge-teacher"></span>
+    </div>
+    <h2 id="viewTitle" style="margin-top:.5rem"></h2>
+
+    <!-- Topic Picture Display -->
+    <div id="viewImageWrap" class="topic-image-box hidden">
+      <img id="viewImage" alt="Topic Picture"/>
+      <div class="topic-image-caption">🖼️ Topic Picture for better understanding</div>
+    </div>
+
+    <!-- Topic PDF Display -->
+    <div id="viewPdfWrap" class="topic-pdf-box hidden">
+      <span class="topic-pdf-title">📄 Topic PDF Notes / Study Material</span>
+      <div><button type="button" class="btn" id="viewPdfOpenBtn">📄 Open PDF</button></div>
+    </div>
+
+    <div id="viewContent" class="lesson-body"></div>
+    <div id="viewWorkSection" class="work-box hidden">
+      <span class="work-box-title">📋 Assigned Work / Homework</span>
+      <div id="viewWorkText"></div>
+    </div>
+    <h3>My written work / notes (saved on this device)</h3>
+    <textarea id="studentNoteInput" rows="4" placeholder="Write your homework answers, summary, or notes here..."></textarea>
+    <button type="button" class="btn" onclick="saveStudentNote()">Save my writing</button>
+    <div id="noteSavedMsg" class="msg" style="color:var(--success)"></div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0"/>
+    <h3>Practice Quiz</h3>
+    <div id="quizNameDisplay" style="font-size:.92rem;color:var(--muted);font-weight:800;margin-bottom:.75rem"></div>
+    <div id="studentQuizContainer"></div>
+    <button type="button" id="submitQuizBtn" class="btn hidden" onclick="submitQuiz()">Submit Quiz</button>
+    <div id="quizScoreMsg" class="msg"></div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0"/>
+    <h3 style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <span>🏆 Topic Leaderboard <span style="font-weight:700;font-size:.82rem;color:var(--muted)">(visible to everyone)</span></span>
+      <button type="button" class="btn-outline" style="padding:.4rem .75rem;font-size:.82rem" onclick="closeLesson();scrollToSubjectLeaderboard()">Subject Leaderboard ↓</button>
+    </h3>
+    <div id="leaderboardList" class="lb-box"><p style="color:var(--muted);margin:0">Loading...</p></div>
+  </div>
+</div>
+
+<!-- SETTINGS VIEW -->
+<div id="settingsView">
+  <div class="card">
+    <h2>⚙️ App Settings &amp; Customization</h2>
+    <label class="field-lbl">1. Color Theme (All Light / White)</label>
+    <div class="theme-grid" id="themeSelectorGrid">
+      <div class="theme-btn active" data-theme="default" onclick="selectTheme('default')"><span class="swatch" style="background:#2563eb"></span>Ocean Blue</div>
+      <div class="theme-btn" data-theme="emerald" onclick="selectTheme('emerald')"><span class="swatch" style="background:#059669"></span>Emerald Green</div>
+      <div class="theme-btn" data-theme="royal" onclick="selectTheme('royal')"><span class="swatch" style="background:#7c3aed"></span>Royal Purple</div>
+      <div class="theme-btn" data-theme="sunset" onclick="selectTheme('sunset')"><span class="swatch" style="background:#ea580c"></span>Warm Sunset</div>
+    </div>
+    <div class="filters">
+      <div>
+        <label class="field-lbl" for="settingFontFamily">2. Font Style</label>
+        <select id="settingFontFamily" onchange="previewSettings()">
+          <option value="system-ui, -apple-system, sans-serif">Modern Clean (Default)</option>
+          <option value="Georgia, 'Times New Roman', serif">Classic Book Serif</option>
+          <option value="'Trebuchet MS', Helvetica, sans-serif">Friendly Rounded Sans</option>
+          <option value="'Courier New', monospace">Clear Typewriter Mono</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-lbl" for="settingFontSize">3. Text Size</label>
+        <select id="settingFontSize" onchange="previewSettings()">
+          <option value="14px">Small (Compact)</option>
+          <option value="16px" selected>Medium (Default)</option>
+          <option value="18px">Large (Easy Reading)</option>
+          <option value="20px">Extra Large</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="background:#ffffff;border:1px dashed var(--border);padding:.9rem;border-radius:10px;margin-bottom:1rem">
+      <label class="field-lbl">🔐 Owner Controls — App Name Lock</label>
+      <p style="font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem">App display name and school badge can only be changed by the owner.</p>
+      <div id="ownerLockedRow">
+        <input type="password" id="ownerCodeInput" placeholder="Enter owner code" style="margin-bottom:.5rem"/>
+        <button type="button" class="btn-outline" onclick="unlockOwnerSettings()">Unlock Name Settings</button>
+        <div id="ownerMsg" class="msg" style="color:var(--danger)"></div>
+      </div>
+      <div id="ownerUnlockedRow" class="hidden">
+        <p style="color:var(--success);font-weight:800;font-size:.88rem;margin:.2rem 0 .5rem">✅ Owner mode active. You can edit the app name fields below.</p>
+        <button type="button" class="btn-outline" onclick="lockOwnerSettings()">Lock Name Settings</button>
+      </div>
+    </div>
+
+    <h3>Important Classroom Points</h3>
+    <label class="field-lbl" for="settingAppTitle">App Display Name <span id="lockTagTitle">🔒</span></label>
+    <input type="text" id="settingAppTitle" placeholder="PADHAI POINT" disabled/>
+    <label class="field-lbl" for="settingSchoolSubtitle">Top Badge / School Name <span id="lockTagSubtitle">🔒</span></label>
+    <input type="text" id="settingSchoolSubtitle" placeholder="🎓 Smart Digital Classroom" disabled/>
+    <label class="field-lbl" for="settingDefaultClass">Default Student Class Filter</label>
+    <select id="settingDefaultClass"></select>
+    <label class="field-lbl" for="settingNoticeText">Important Notice / Announcement Banner (Shown at top)</label>
+    <textarea id="settingNoticeText" rows="2" placeholder="e.g., Welcome students! Complete your assigned homework before Friday."></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem">
+      <button type="button" class="btn" onclick="saveAppSettings()">Save Settings</button>
+      <button type="button" class="btn-outline" id="resetSettingsBtn" onclick="resetAppSettings()">Reset to Default</button>
+      <button type="button" class="btn-outline" onclick="forceAppReload()">↻ Force App Update</button>
+      <button type="button" class="btn-outline" onclick="switchTab('teacher')">← Back to Teacher</button>
+    </div>
+    <div id="settingsSavedMsg" class="msg" style="color:var(--success)"></div>
+  </div>
+
+  <div class="card">
+    <h3>App Info</h3>
+    <p style="font-size:.9rem;color:var(--muted);margin-bottom:.5rem">
+      • <strong>App Name:</strong> PADHAI POINT<br/>
+      • <strong>Module Order:</strong> 1. Teacher Module &nbsp;|&nbsp; 2. Student Module &nbsp;|&nbsp; 3. Settings<br/>
+      • <strong>Sections:</strong> A / B / C available for every class.<br/>
+      • <strong>Announcements:</strong> Teacher can publish Class &amp; Section notices; students see them at the top of Student Module.<br/>
+      • <strong>Topic Media:</strong> Picture + PDF attachments supported.<br/>
+      • <strong>Share Link:</strong> Available in the ☰ Menu Bar.<br/>
+      • <strong>Developer:</strong> Developed by <strong>INZAMAM UL HAQ</strong><br/>
+      • <strong>Version:</strong> PADHAI POINT v6.0
+    </p>
+  </div>
+</div>
+</div>
+
+<footer id="footerDisplay">
+  PADHAI POINT App • Digital Classroom
+  <span class="dev-credit">Developed by INZAMAM UL HAQ</span>
+</footer>
+
+<script>
+var SU="https://qpbdswvprdqnwyxutymh.supabase.co",
+SK="sb_publishable_hsg8u6XCOl0b5lEz7yR_KA_K9nU0ECB",
+RC="PPMASTER2026",
+SHARE_URL="https://padhai-point.github.io/padhaipoint.github/",
+WM="\n---ASSIGNED_WORK---\n",
+TM="\n---TEACHER_NAME---\n",
+CM="\n---TEACHER_CONTACT---\n",
+IM="\n---TOPIC_IMAGE---\n",
+PM="\n---TOPIC_PDF---\n",
+SM="\n---SECTION---\n",
+QS="__QUIZ_SCORE__",
+PK="__TOPIC_PACK__",
+NT="__CLASS_NOTICE__",
+DF="system-ui, -apple-system, sans-serif",
+DS="16px";
+
+try{document.documentElement.removeAttribute("data-theme");}catch(e){}
+
+function $(i){return document.getElementById(i)}
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function esc(x){return String(x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+var raw=[],topics=[],scores=[],notices=[],curTid=null,editId=null,ans={},theme="default",curTopicImage="",curTopicPdf="",loadError="";
+var CLASSES=["1","2","3","4","5","6","7","8","9","10"];
+var SUBJECTS=["English","Science","Maths","Computer","SST","GK","Urdu"];
+var SECTIONS=["A","B","C"];
+
+/* ===== SHARE FUNCTIONS (Only Menu Bar) ===== */
+function shareApp(){
+var data={
+  title:"PADHAI POINT",
+  text:"Join PADHAI POINT Digital Classroom — Lessons, Notes, PDFs & Quizzes!",
+  url:SHARE_URL
+};
+if(navigator.share){
+  navigator.share(data).then(function(){
+    var el=$("sidebarShareMsg");
+    if(el){el.textContent="Thank you for sharing PADHAI POINT!";el.style.color="var(--success)";}
+  }).catch(function(){});
+}else{
+  copyShareLink();
+}
+}
+function copyShareLink(){
+var textToCopy=SHARE_URL;
+function done(){
+  var el=$("sidebarShareMsg");
+  if(el){el.textContent="✅ Share link copied: "+SHARE_URL;el.style.color="var(--success)";}
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(textToCopy).then(done).catch(function(){fallbackCopy(textToCopy,done)});
+}else{
+  fallbackCopy(textToCopy,done);
+}
+}
+function fallbackCopy(txt,cb){
+try{
+  var ta=document.createElement("textarea");
+  ta.value=txt;
+  ta.style.position="fixed";
+  ta.style.left="-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  if(cb)cb();
+}catch(e){
+  alert("Copy this link manually:\n"+SHARE_URL);
+}
+}
+
+function fillSectionSelect(el,includeAll){
+if(!el)return;
+var h=includeAll?'<option value="all">All sections</option>':"";
+SECTIONS.forEach(function(sec){
+  h+='<option value="'+sec+'">Section '+sec+'</option>';
+});
+el.innerHTML=h;
+}
+
+function fillTopicSelects(){
+var tc=$("topicClass"),ts=$("topicSubject"),tsec=$("topicSection");
+if(!tc||!ts)return;
+tc.innerHTML='<option value="">Select class</option>';
+CLASSES.forEach(function(v){tc.innerHTML+='<option value="'+v+'">Class '+v+'</option>'});
+ts.innerHTML='<option value="">Select subject</option>';
+SUBJECTS.forEach(function(v){ts.innerHTML+='<option value="'+v+'">'+v+'</option>'});
+fillSectionSelect(tsec,true);
+}
+
+function fillSelects(){
+// Student topic filters
+var c1=$("filterClass"),s1=$("filterSubject"),sec1=$("filterSection");
+c1.innerHTML='<option value="all">Select class</option>';
+CLASSES.forEach(function(v){c1.innerHTML+='<option value="'+v+'">Class '+v+'</option>'});
+s1.innerHTML='<option value="all">Select subject</option>';
+SUBJECTS.forEach(function(v){s1.innerHTML+='<option value="'+v+'">'+v+'</option>'});
+fillSectionSelect(sec1,true);
+sec1.options[0].text="Select section";
+
+// Student notice filters
+var snc=$("studentNoticeClass"),sns=$("studentNoticeSection");
+snc.innerHTML='<option value="all">All classes</option>';
+CLASSES.forEach(function(v){snc.innerHTML+='<option value="'+v+'">Class '+v+'</option>'});
+fillSectionSelect(sns,true);
+
+// Student leaderboard filters
+var lbC=$("lbFilterClass"),lbS=$("lbFilterSubject"),lbSec=$("lbFilterSection");
+lbC.innerHTML='<option value="">Select class</option>';
+CLASSES.forEach(function(v){lbC.innerHTML+='<option value="'+v+'">Class '+v+'</option>'});
+lbS.innerHTML='<option value="">Select subject</option>';
+SUBJECTS.forEach(function(v){lbS.innerHTML+='<option value="'+v+'">'+v+'</option>'});
+fillSectionSelect(lbSec,true);
+
+// Teacher leaderboard filters
+var tC=$("tLbClass"),tS=$("tLbSubject"),tSec=$("tLbSection");
+tC.innerHTML='<option value="">Select class</option>';
+CLASSES.forEach(function(v){tC.innerHTML+='<option value="'+v+'">Class '+v+'</option>'});
+tS.innerHTML='<option value="">Select subject</option>';
+SUBJECTS.forEach(function(v){tS.innerHTML+='<option value="'+v+'">'+v+'</option>'});
+fillSectionSelect(tSec,true);
+
+// Teacher notice class/section
+var nc=$("noticeClass"),ns=$("noticeSection");
+nc.innerHTML='<option value="all">All classes (Global)</option>';
+CLASSES.forEach(function(v){nc.innerHTML+='<option value="'+v+'">Class '+v+'</option>'});
+fillSectionSelect(ns,true);
+
+// Settings default class
+var sc=$("settingDefaultClass");
+sc.innerHTML='<option value="all">All classes</option>';
+CLASSES.forEach(function(v){sc.innerHTML+='<option value="'+v+'">Class '+v+'</option>'});
+
+fillTopicSelects();
+}
+
+function switchTab(m){
+["student","teacher","settings"].forEach(function(k){var el=$(k+"View");if(el)el.style.display=(k===m)?"block":"none"});
+$("btnTeacher").classList.toggle("active",m==="teacher");
+$("btnStudent").classList.toggle("active",m==="student");
+if($("navTeacherBtn"))$("navTeacherBtn").classList.toggle("active",m==="teacher");
+if($("navStudentBtn"))$("navStudentBtn").classList.toggle("active",m==="student");
+if($("navSettingsBtn"))$("navSettingsBtn").classList.toggle("active",m==="settings");
+closeSidebar();
+window.scrollTo(0,0);
+if(m==="teacher"){renderTeacherLeaderboard();renderTeacherNotices();}
+if(m==="student"){renderSubjectLeaderboard();renderStudentNotices();}
+}
+function openSidebar(){$("studentSidebar").classList.add("open");$("sidebarOverlay").classList.add("open")}
+function closeSidebar(){$("studentSidebar").classList.remove("open");$("sidebarOverlay").classList.remove("open")}
+function scrollToSubjectLeaderboard(){var e=$("subjectLbCard");if(e)e.scrollIntoView({behavior:"smooth"})}
+
+/* ===== SYNC STUDENT NOTICE FILTERS WITH TOPIC FILTERS ===== */
+function syncStudentNoticeFilterValues(){
+if($("filterClass")&&$("studentNoticeClass"))$("studentNoticeClass").value=$("filterClass").value;
+if($("filterSection")&&$("studentNoticeSection"))$("studentNoticeSection").value=$("filterSection").value;
+}
+function syncStudentClassFromNotice(){
+if($("filterClass")&&$("studentNoticeClass"))$("filterClass").value=$("studentNoticeClass").value;
+renderStudentTopics();
+renderStudentNotices();
+}
+function syncStudentSectionFromNotice(){
+if($("filterSection")&&$("studentNoticeSection"))$("filterSection").value=$("studentNoticeSection").value;
+renderStudentTopics();
+renderStudentNotices();
+}
+function onTopicFilterClassChange(){
+if($("filterClass")&&$("studentNoticeClass"))$("studentNoticeClass").value=$("filterClass").value;
+renderStudentTopics();
+renderStudentNotices();
+}
+function onTopicFilterSectionChange(){
+if($("filterSection")&&$("studentNoticeSection"))$("studentNoticeSection").value=$("filterSection").value;
+renderStudentTopics();
+renderStudentNotices();
+}
+
+function selectTheme(t){
+theme=(t==="dark"||!t)?"default":t;
+if(theme==="default")document.documentElement.removeAttribute("data-theme");
+else document.documentElement.setAttribute("data-theme",theme);
+var btns=document.querySelectorAll(".theme-btn");
+for(var i=0;i<btns.length;i++){
+  btns[i].classList.toggle("active",btns[i].getAttribute("data-theme")===theme);
+}
+}
+function selectThemeFromSidebar(t){selectTheme(t);saveCfg()}
+
+function setFont(f,z){
+f=f||DF;z=z||DS;
+document.documentElement.style.setProperty("--app-font",f);
+document.documentElement.style.setProperty("--base-size",z);
+if($("settingFontFamily"))$("settingFontFamily").value=f;
+if($("settingFontSize"))$("settingFontSize").value=z;
+if($("sbFontFamily"))$("sbFontFamily").value=f;
+if($("sbFontSize"))$("sbFontSize").value=z;
+}
+function previewSettings(){setFont($("settingFontFamily").value,$("settingFontSize").value)}
+function applySidebarSettings(){setFont($("sbFontFamily").value,$("sbFontSize").value);saveCfg()}
+
+function isOwnerUnlocked(){return g("pp_owner_unlocked")==="1"}
+
+function getCfgObj(){
+var cfg={theme:"default",fontFamily:DF,fontSize:DS,appTitle:"PADHAI POINT",schoolSubtitle:"🎓 Smart Digital Classroom",defaultClass:"all",noticeText:""};
+var r=g("pp_app_settings");
+if(r){
+  try{
+    var p=JSON.parse(r);
+    for(var k in p)cfg[k]=p[k];
+  }catch(e){}
+}
+if(cfg.theme==="dark")cfg.theme="default";
+if(!cfg.appTitle||cfg.appTitle==="Padhai Point"||cfg.appTitle==="Study Point")cfg.appTitle="PADHAI POINT";
+return cfg;
+}
+
+function applyOwnerLockUI(){
+var unlocked=isOwnerUnlocked();
+var lr=$("ownerLockedRow"),ur=$("ownerUnlockedRow");
+if(lr)lr.classList.toggle("hidden",unlocked);
+if(ur)ur.classList.toggle("hidden",!unlocked);
+var t=$("settingAppTitle"),sub=$("settingSchoolSubtitle");
+if(t)t.disabled=!unlocked;
+if(sub)sub.disabled=!unlocked;
+var rb=$("resetSettingsBtn");
+if(rb)rb.disabled=!unlocked;
+var lt=$("lockTagTitle"),ls=$("lockTagSubtitle");
+if(lt)lt.textContent=unlocked?"🔓":"🔒";
+if(ls)ls.textContent=unlocked?"🔓":"🔒";
+}
+
+function unlockOwnerSettings(){
+var code=($("ownerCodeInput").value||"").trim();
+var m=$("ownerMsg");
+if(code===RC){
+  s("pp_owner_unlocked","1");
+  $("ownerCodeInput").value="";
+  if(m)m.textContent="";
+  applyOwnerLockUI();
+}else{
+  if(m){m.style.color="var(--danger)";m.textContent="Incorrect owner code."}
+}
+}
+function lockOwnerSettings(){
+s("pp_owner_unlocked","0");
+applyOwnerLockUI();
+var cfg=getCfgObj();
+if($("settingAppTitle"))$("settingAppTitle").value=cfg.appTitle;
+if($("settingSchoolSubtitle"))$("settingSchoolSubtitle").value=cfg.schoolSubtitle;
+}
+
+function saveCfg(showMsg){
+var prev=getCfgObj();
+var unlocked=isOwnerUnlocked();
+var appTitle=unlocked?($("settingAppTitle").value.trim()||"PADHAI POINT"):(prev.appTitle||"PADHAI POINT");
+var schoolSubtitle=unlocked?($("settingSchoolSubtitle").value.trim()||"🎓 Smart Digital Classroom"):(prev.schoolSubtitle||"🎓 Smart Digital Classroom");
+s("pp_app_settings",JSON.stringify({
+  theme:theme,
+  fontFamily:$("settingFontFamily").value||DF,
+  fontSize:$("settingFontSize").value||DS,
+  appTitle:appTitle,
+  schoolSubtitle:schoolSubtitle,
+  defaultClass:$("settingDefaultClass").value,
+  noticeText:$("settingNoticeText").value.trim()
+}));
+applyCfg(showMsg===true);
+renderStudentTopics();
+renderStudentNotices();
+if(showMsg)$("settingsSavedMsg").textContent="Settings saved and applied!";
+}
+
+function applyCfg(useDefaultClass){
+var cfg=getCfgObj();
+selectTheme(cfg.theme||"default");
+setFont(cfg.fontFamily,cfg.fontSize);
+if($("settingAppTitle"))$("settingAppTitle").value=cfg.appTitle;
+if($("settingSchoolSubtitle"))$("settingSchoolSubtitle").value=cfg.schoolSubtitle;
+$("settingDefaultClass").value=cfg.defaultClass;
+$("settingNoticeText").value=cfg.noticeText;
+$("headerTitleDisplay").textContent=cfg.appTitle||"PADHAI POINT";
+$("headerPillDisplay").textContent=cfg.schoolSubtitle||"🎓 Smart Digital Classroom";
+if($("sidebarAppName"))$("sidebarAppName").textContent="☰ "+(cfg.appTitle||"PADHAI POINT");
+$("footerDisplay").innerHTML=(cfg.appTitle||"PADHAI POINT")+" App • Digital Classroom"+
+  '<span class="dev-credit">Developed by INZAMAM UL HAQ</span>';
+document.title=(cfg.appTitle||"PADHAI POINT")+" | Digital Classroom";
+if(useDefaultClass&&$("filterClass")&&cfg.defaultClass){
+  $("filterClass").value=cfg.defaultClass;
+  syncStudentNoticeFilterValues();
+}
+var bn=$("globalNoticeBanner");
+if(cfg.noticeText&&cfg.noticeText.trim()){
+  bn.textContent="📢 "+cfg.noticeText.trim();
+  bn.classList.remove("hidden");
+}else{
+  bn.classList.add("hidden");
+}
+applyOwnerLockUI();
+}
+
+function saveAppSettings(){saveCfg(true)}
+function resetAppSettings(){
+if(!isOwnerUnlocked()){
+  $("settingsSavedMsg").style.color="var(--danger)";
+  $("settingsSavedMsg").textContent="Only the owner can reset app name settings.";
+  return;
+}
+s("pp_app_settings","");
+applyCfg(true);
+renderStudentTopics();
+$("settingsSavedMsg").style.color="var(--success)";
+$("settingsSavedMsg").textContent="Settings reset to default.";
+}
+function forceAppReload(){location.reload()}
+
+/* ===== TOPIC IMAGE HANDLING ===== */
+function updateTopicImagePreview(){
+var wrap=$("topicImagePreviewWrap"),img=$("topicImagePreview");
+if(!wrap||!img)return;
+if(curTopicImage){
+  img.src=curTopicImage;
+  wrap.classList.remove("hidden");
+}else{
+  img.removeAttribute("src");
+  wrap.classList.add("hidden");
+}
+}
+function removeTopicImage(){
+curTopicImage="";
+if($("topicImageFile"))$("topicImageFile").value="";
+if($("topicImageUrl"))$("topicImageUrl").value="";
+updateTopicImagePreview();
+}
+function handleTopicImageUrlInput(){
+var u=($("topicImageUrl").value||"").trim();
+if(!u)return;
+if(u.indexOf("http://")===0||u.indexOf("https://")===0||u.indexOf("data:image/")===0){
+  curTopicImage=u;
+  updateTopicImagePreview();
+}
+}
+function handleTopicImageFile(e){
+var file=e.target.files&&e.target.files[0];
+if(!file)return;
+if(!file.type||file.type.indexOf("image/")!==0){
+  alert("Please select a valid image file.");
+  return;
+}
+var reader=new FileReader();
+reader.onload=function(ev){
+  var img=new Image();
+  img.onload=function(){
+    try{
+      var maxW=720;
+      var scale=Math.min(1,maxW/img.width);
+      var w=Math.round(img.width*scale);
+      var h=Math.round(img.height*scale);
+      var canvas=document.createElement("canvas");
+      canvas.width=w;canvas.height=h;
+      var ctx=canvas.getContext("2d");
+      ctx.drawImage(img,0,0,w,h);
+      curTopicImage=canvas.toDataURL("image/jpeg",0.72);
+      $("topicImageUrl").value="";
+      updateTopicImagePreview();
+    }catch(err){
+      curTopicImage=ev.target.result;
+      updateTopicImagePreview();
+    }
+  };
+  img.onerror=function(){alert("Could not read this image.");};
+  img.src=ev.target.result;
+};
+reader.readAsDataURL(file);
+}
+
+/* ===== TOPIC PDF HANDLING ===== */
+function updateTopicPdfPreview(){
+var wrap=$("topicPdfPreviewWrap"),lbl=$("topicPdfPreviewLabel"),lnk=$("topicPdfOpenLink");
+if(!wrap)return;
+if(curTopicPdf&&curTopicPdf.trim()){
+  wrap.classList.remove("hidden");
+  if(curTopicPdf.indexOf("data:application/pdf")===0){
+    if(lbl)lbl.textContent="📄 PDF Uploaded from Device";
+  }else{
+    if(lbl)lbl.textContent="📄 PDF Link Attached";
+  }
+  if(lnk){lnk.href=curTopicPdf.trim();lnk.style.display="inline-block";}
+}else{
+  wrap.classList.add("hidden");
+  if(lnk)lnk.removeAttribute("href");
+}
+}
+function removeTopicPdf(){
+curTopicPdf="";
+if($("topicPdfFile"))$("topicPdfFile").value="";
+if($("topicPdfUrl"))$("topicPdfUrl").value="";
+updateTopicPdfPreview();
+}
+function handleTopicPdfUrlInput(){
+var u=($("topicPdfUrl").value||"").trim();
+if(!u)return;
+if(u.indexOf("http://")===0||u.indexOf("https://")===0||u.indexOf("data:application/pdf")===0){
+  curTopicPdf=u;
+  updateTopicPdfPreview();
+}
+}
+function handleTopicPdfFile(e){
+var file=e.target.files&&e.target.files[0];
+if(!file)return;
+if(!file.type||(file.type.indexOf("pdf")===-1 && file.name.toLowerCase().indexOf(".pdf")===-1)){
+  alert("Please select a valid PDF file.");
+  return;
+}
+var maxBytes=3*1024*1024;
+if(file.size>maxBytes){
+  alert("This PDF is larger than 3 MB. Please upload a smaller PDF or paste a PDF link.");
+  e.target.value="";
+  return;
+}
+var reader=new FileReader();
+reader.onload=function(ev){
+  curTopicPdf=ev.target.result;
+  if($("topicPdfUrl"))$("topicPdfUrl").value="";
+  updateTopicPdfPreview();
+};
+reader.onerror=function(){alert("Could not read this PDF file.");};
+reader.readAsDataURL(file);
+}
+
+function getStudentName(){return (g("pp_student_name")||"").trim().toUpperCase()}
+function saveStudentName(){
+var i=$("studentNameInput"),m=$("studentNameMsg"),n=(i.value||"").trim().toUpperCase();
+if(!n){m.style.color="var(--danger)";m.textContent="Please enter your name.";return}
+if(n.length>30)n=n.slice(0,30);
+s("pp_student_name",n);
+i.value=n;
+m.style.color="var(--success)";
+m.textContent="Name saved: "+n;
+updateNameUI();
+}
+function updateNameUI(){
+var n=getStudentName(),i=$("studentNameInput");
+if(i&&document.activeElement!==i)i.value=n;
+var d=$("quizNameDisplay");
+if(d)d.innerHTML=n?'🧑‍🎓 Taking quiz as: <strong>'+esc(n)+'</strong>':'⚠️ Please enter your name at the top of the Student tab before submitting.';
+}
+function getLocalLB(id){try{var a=JSON.parse(g("pp_lb_"+id)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveLocalLB(id,a){s("pp_lb_"+id,JSON.stringify(a))}
+function findTopic(id){for(var i=0;i<topics.length;i++)if(topics[i].id==id)return topics[i];return null}
+
+function splitData(){
+topics=[];scores=[];notices=[];
+for(var i=0;i<raw.length;i++){
+  var row=raw[i];
+  if(row.subject===QS){
+    var c=row.content||"";
+    if(c.indexOf(PK)===0){
+      try{
+        var d=JSON.parse(c.slice(PK.length));
+        topics.push({id:row.id,title:d.title||row.title,class_num:d.class_num||row.class_num,subject:d.subject||"General",content:d.content||"",quiz:d.quiz||[],created_at:row.created_at});
+      }catch(e){}
+    }else{
+      try{
+        var sc=JSON.parse(c||"{}");
+        sc.row_id=row.id;
+        if(row.created_at)sc.created_at=row.created_at;
+        scores.push(sc);
+      }catch(e){}
+    }
+  }else if(row.subject===NT){
+    try{
+      var nd=JSON.parse(row.content||"{}");
+      notices.push({
+        id:row.id,
+        class_num:row.class_num||"all",
+        section:nd.section||"all",
+        text:nd.text||"",
+        teacher:nd.teacher||row.title||"Teacher",
+        created_at:row.created_at||nd.created_at||""
+      });
+    }catch(e){
+      notices.push({
+        id:row.id,
+        class_num:row.class_num||"all",
+        section:"all",
+        text:row.content||"",
+        teacher:row.title||"Teacher",
+        created_at:row.created_at||""
+      });
+    }
+  }else{if(typeof row.quiz==="string"){try{row.quiz=JSON.parse(row.quiz)}catch(e){row.quiz=[]}}topics.push(row);}
+}
+for(var j=0;j<scores.length;j++){
+  var sc=scores[j];
+  if(!sc.subject||!sc.class_num){
+    var t=findTopic(sc.topic_id);
+    if(t){
+      var up=unpack(t.content);
+      if(!sc.subject)sc.subject=t.subject;
+      if(!sc.class_num)sc.class_num=t.class_num;
+      if(!sc.section)sc.section=up.section||"all";
+    }
+  }
+}
+}
+
+function renderLB(list){
+var el=$("leaderboardList");if(!el)return;
+if(!list||!list.length){el.innerHTML="<p style='color:var(--muted);margin:0'>No scores yet for this quiz. Be the first!</p>";return}
+list=list.slice().sort(function(a,b){
+  if(b.score!==a.score)return b.score-a.score;
+  return (a.created_at?new Date(a.created_at):0)-(b.created_at?new Date(b.created_at):0);
+}).slice(0,25);
+var h="";
+list.forEach(function(e,i){
+  var r=i+1,rc=r===1?"gold":(r===2?"silver":(r===3?"bronze":""));
+  h+='<div class="lb-row"><span class="lb-rank '+rc+'">'+r+'</span><span class="lb-name">'+esc((e.student_name||"Anonymous").toUpperCase())+'</span><span class="lb-score">'+(+e.score||0)+' / '+(+e.total||0)+'</span></div>';
+});
+el.innerHTML=h;
+}
+function renderLBForTopic(id){
+if(!id)return;
+var ce=scores.filter(function(sc){return String(sc.topic_id)===String(id)});
+renderLB(ce.length?ce:getLocalLB(id));
+}
+
+function aggregateScores(filtered){
+var agg={};
+filtered.forEach(function(sc){
+  var nm=(sc.student_name||"Anonymous").trim().toUpperCase(),k=nm.toLowerCase();
+  if(!agg[k])agg[k]={name:nm,correct:0,total:0,quizzes:0};
+  agg[k].correct+=(+sc.score||0);
+  agg[k].total+=(+sc.total||0);
+  agg[k].quizzes++;
+});
+var list=Object.keys(agg).map(function(k){
+  var a=agg[k];
+  a.percent=a.total>0?Math.round(a.correct/a.total*100):0;
+  return a;
+});
+list.sort(function(a,b){
+  if(b.percent!==a.percent)return b.percent-a.percent;
+  if(b.correct!==a.correct)return b.correct-a.correct;
+  return b.quizzes-a.quizzes;
+});
+return list;
+}
+
+/* ===== STUDENT LEADERBOARD ===== */
+function renderSubjectLeaderboard(){
+var el=$("subjectLeaderboardList");if(!el)return;
+var clsSel=$("lbFilterClass").value,subSel=$("lbFilterSubject").value;
+var secSel=$("lbFilterSection")?$("lbFilterSection").value:"all";
+if(!clsSel||!subSel){
+  el.innerHTML="<p style='color:var(--muted);margin:0'>📌 Please select Class and Subject to view the leaderboard.</p>";
+  return;
+}
+var filtered=scores.filter(function(sc){
+  var sec=sc.section||"all";
+  var secOk=(secSel==="all"||sec==="all"||sec===secSel);
+  return String(sc.class_num)===String(clsSel)&&(sc.subject||"")===subSel&&secOk;
+});
+if(!filtered.length){
+  el.innerHTML="<p style='color:var(--muted);margin:0'>No quiz scores yet for Class "+esc(clsSel)+" • "+esc(subSel)+". Be the first!</p>";
+  return;
+}
+var list=aggregateScores(filtered);
+var h="";
+list.slice(0,25).forEach(function(e,i){
+  var r=i+1,rc=r===1?"gold":(r===2?"silver":(r===3?"bronze":""));
+  var meta="("+e.quizzes+" quiz"+(e.quizzes>1?"zes":"")+")";
+  h+='<div class="lb-row"><span class="lb-rank '+rc+'">'+r+'</span><span class="lb-name">'+esc(e.name)+' <span class="lb-meta">'+esc(meta)+'</span></span><span class="lb-score">'+e.correct+' / '+e.total+' ('+e.percent+'%)</span></div>';
+});
+el.innerHTML=h;
+}
+
+/* ===== STUDENT NOTICES ===== */
+function renderStudentNotices(){
+var listEl=$("studentNoticeList"),banner=$("studentNoticeBanner");
+if(!listEl)return;
+if(banner)banner.classList.add("hidden");
+var clsSel=$("filterClass")?$("filterClass").value:"all";
+var secSel=$("filterSection")?$("filterSection").value:"all";
+if($("studentNoticeClass"))$("studentNoticeClass").value=clsSel;
+if($("studentNoticeSection"))$("studentNoticeSection").value=secSel;
+
+if(clsSel==="all"){
+  var globals=notices.filter(function(n){
+    return (n.class_num==="all"||!n.class_num) && (secSel==="all"||n.section==="all"||!n.section||n.section===secSel);
+  });
+  if(!globals.length){
+    listEl.innerHTML="<p style='color:var(--muted);margin:0'>📌 Select a Class and Section to view class-specific announcements. Global notices will appear here.</p>";
+    return;
+  }
+  var h="";
+  globals.forEach(function(n){
+    h+='<div class="notice-item">📢 '+esc(n.text)+'<span class="notice-item-meta">Global Notice • By '+esc(n.teacher||"Teacher")+'</span></div>';
+  });
+  listEl.innerHTML=h;
+  return;
+}
+
+var filtered=notices.filter(function(n){
+  var clsOk=(String(n.class_num)===String(clsSel) || n.class_num==="all" || !n.class_num);
+  var secOk=(secSel==="all" || n.section==="all" || !n.section || n.section===secSel);
+  return clsOk&&secOk;
+});
+if(!filtered.length){
+  listEl.innerHTML="<p style='color:var(--muted);margin:0'>No announcements for Class "+esc(clsSel)+" • Section "+esc(secSel)+" yet.</p>";
+  return;
+}
+var h="";
+filtered.forEach(function(n){
+  var secLabel=(n.section && n.section!=="all")?("Section "+n.section):"All Sections";
+  h+='<div class="notice-item">📢 '+esc(n.text)+'<span class="notice-item-meta">Class '+esc(n.class_num==="all"?"All":n.class_num)+' • '+esc(secLabel)+' • By '+esc(n.teacher||"Teacher")+'</span></div>';
+});
+listEl.innerHTML=h;
+}
+
+/* ===== TEACHER NOTICES ===== */
+function renderTeacherNotices(){
+var el=$("teacherNoticeList");if(!el)return;
+if(!notices.length){
+  el.innerHTML="<p style='color:var(--muted);margin:0'>No notices published yet.</p>";
+  return;
+}
+var h="";
+notices.forEach(function(n){
+  var clsLabel=(n.class_num==="all"||!n.class_num)?"All Classes":"Class "+n.class_num;
+  var secLabel=(n.section && n.section!=="all")?("Section "+n.section):"All Sections";
+  h+='<div class="topic-item" style="cursor:default"><div style="min-width:0"><span class="badge">'+esc(clsLabel)+'</span><span class="badge badge-sec">'+esc(secLabel)+'</span><div style="font-weight:800;margin-top:.35rem">'+esc(n.text)+'</div><div style="font-size:.78rem;color:var(--muted);font-weight:800">By '+esc(n.teacher||"Teacher")+'</div></div><div class="topic-actions"><button type="button" class="btn-danger" onclick="deleteNotice(&quot;'+esc(n.id)+'&quot;)">Delete</button></div></div>';
+});
+el.innerHTML=h;
+}
+
+function publishNotice(){
+var cls=$("noticeClass").value,sec=$("noticeSection").value,txt=$("noticeText").value.trim();
+var tn=getTName()||"Teacher",m=$("noticeMsg");
+if(!txt){m.style.color="var(--danger)";m.textContent="Please write notice text.";return}
+var payload={
+  title:"Class Notice",
+  class_num:cls||"all",
+  subject:NT,
+  content:JSON.stringify({text:txt,section:sec||"all",teacher:tn,created_at:new Date().toISOString()}),
+  quiz:[]
+};
+m.style.color="var(--primary)";m.textContent="Publishing notice...";
+fetch(SU+"/rest/v1/topics",{
+  method:"POST",
+  headers:{"apikey":SK,"Authorization":"Bearer "+SK,"Content-Type":"application/json","Prefer":"return=minimal"},
+  body:JSON.stringify(payload)
+}).then(function(r){
+  if(r.ok){
+    $("noticeText").value="";
+    m.style.color="var(--success)";m.textContent="Notice published successfully!";
+    loadTopicsFromCloud();
+  }else{
+    m.style.color="var(--danger)";m.textContent="Failed to publish notice (HTTP "+r.status+").";
+  }
+}).catch(function(){
+  m.style.color="var(--danger)";m.textContent="Network error while publishing notice.";
+});
+}
+function deleteNotice(id){
+if(!confirm("Delete this notice?"))return;
+fetch(SU+"/rest/v1/topics?id=eq."+encodeURIComponent(id),{
+  method:"DELETE",headers:{"apikey":SK,"Authorization":"Bearer "+SK}
+}).then(function(){
+  loadTopicsFromCloud();
+});
+}
+
+/* ===== SAVE QUIZ SCORE ===== */
+function saveQuizScore(tid,name,score,total){
+var t=findTopic(tid),title=t?t.title:"",subj=t?(t.subject||""):"",cls=t?(t.class_num||""):"";
+var up= t?unpack(t.content):{};
+var sec=up.section||"all";
+var now=new Date().toISOString();
+var upName=String(name||"").trim().toUpperCase();
+var loc=getLocalLB(tid);
+loc.push({student_name:upName,score:score,total:total,created_at:now,subject:subj,class_num:cls,section:sec});
+saveLocalLB(tid,loc);
+scores.push({topic_id:String(tid),topic_title:title,subject:subj,class_num:cls,section:sec,student_name:upName,score:score,total:total,created_at:now});
+renderLBForTopic(tid);
+renderSubjectLeaderboard();
+renderTeacherLeaderboard();
+fetch(SU+"/rest/v1/topics",{
+  method:"POST",
+  headers:{"apikey":SK,"Authorization":"Bearer "+SK,"Content-Type":"application/json","Prefer":"return=minimal"},
+  body:JSON.stringify({
+    title:upName,
+    class_num:cls||"1",
+    subject:QS,
+    content:JSON.stringify({topic_id:String(tid),topic_title:title,subject:subj,class_num:cls,section:sec,student_name:upName,score:score,total:total,created_at:now}),
+    quiz:[]
+  })
+}).then(function(r){if(r.ok)loadTopicsFromCloud()}).catch(function(){});
+}
+
+/* ===== PACK / UNPACK WITH SECTION + IMAGE + PDF ===== */
+function pack(l,w,t,c,img,pdf,sec){
+var p=l||"";
+if(sec&&sec.trim())p+=SM+sec.trim();
+if(img&&img.trim())p+=IM+img.trim();
+if(pdf&&pdf.trim())p+=PM+pdf.trim();
+if(w&&w.trim())p+=WM+w.trim();
+if(t&&t.trim())p+=TM+t.trim();
+if(c&&c.trim())p+=CM+c.trim();
+return p;
+}
+function unpack(raw){
+var text=raw||"",teacher="",work="",contact="",image="",pdf="",section="";
+if(text.indexOf(CM)!==-1){var a=text.split(CM);text=a[0];contact=a[1]||""}
+if(text.indexOf(TM)!==-1){var b=text.split(TM);text=b[0];teacher=b[1]||""}
+if(text.indexOf(WM)!==-1){var c=text.split(WM);text=c[0];work=c[1]||""}
+if(text.indexOf(PM)!==-1){var e=text.split(PM);text=e[0];pdf=e[1]||""}
+if(text.indexOf(IM)!==-1){var d=text.split(IM);text=d[0];image=d[1]||""}
+if(text.indexOf(SM)!==-1){var s1=text.split(SM);text=s1[0];section=s1[1]||""}
+return{lesson:text,work:work,teacher:teacher,contact:contact,image:image,pdf:pdf,section:section||"all"};
+}
+function getTName(){return g("pp_teacher_name")||""}
+function getTContact(){return g("pp_teacher_contact")||""}
+function getTPass(){return g("pp_teacher_password")||""}
+
+function initTeacher(){
+var sp=getTPass(),sn=getTName(),sc=getTContact(),ul=g("pp_teacher_unlocked")==="1";
+["teacherSetupCard","teacherLoginCard","teacherRecoveryCard","teacherDashboard"].forEach(function(id){$(id).classList.add("hidden")});
+if(!sp)$("teacherSetupCard").classList.remove("hidden");
+else if(ul){
+  $("teacherDashboard").classList.remove("hidden");
+  $("activeTeacherLabel").textContent="Teacher: "+(sn||"Active")+(sc?" • 📞 "+sc:"");
+  $("editTeacherName").value=sn;
+  $("editTeacherContact").value=sc;
+  renderTeacherTopics();
+  renderTeacherLeaderboard();
+  renderTeacherNotices();
+}else{
+  $("teacherLoginCard").classList.remove("hidden");
+  if(sn)$("welcomeBackTeacher").textContent="Welcome back, "+sn+". Enter your password to manage topics and assign work.";
+}
+}
+function createTeacherProfile(){
+var n=$("setupTeacherName").value.trim(),c=$("setupTeacherContact").value.trim(),p1=$("setupPasswordInput").value.trim(),p2=$("confirmPasswordInput").value.trim(),m=$("teacherSetupMsg");
+if(!n){m.textContent="Please enter your Teacher Name.";return}
+if(p1.length<4){m.textContent="Password must be at least 4 characters long.";return}
+if(p1!==p2){m.textContent="Passwords do not match. Please re-enter.";return}
+s("pp_teacher_name",n);
+s("pp_teacher_contact",c);
+s("pp_teacher_password",p1);
+s("pp_teacher_unlocked","1");
+m.textContent="";
+initTeacher();
+}
+function verifyTeacherPassword(){
+var e=$("teacherPasswordInput").value.trim(),m=$("teacherAuthMsg");
+if(e===getTPass()){
+  m.textContent="";
+  $("teacherPasswordInput").value="";
+  s("pp_teacher_unlocked","1");
+  initTeacher();
+}else m.textContent="Incorrect password. Only teachers can access this panel.";
+}
+function showRecoveryBox(){
+$("teacherLoginCard").classList.add("hidden");
+$("teacherRecoveryCard").classList.remove("hidden");
+$("resetTeacherName").value=getTName();
+$("resetTeacherContact").value=getTContact();
+$("recoveryMsg").textContent="";
+}
+function cancelRecovery(){
+$("teacherRecoveryCard").classList.add("hidden");
+$("teacherLoginCard").classList.remove("hidden");
+}
+function resetWithMasterCode(){
+var code=$("masterCodeInput").value.trim(),n=$("resetTeacherName").value.trim(),c=$("resetTeacherContact").value.trim(),np=$("resetNewPassword").value.trim(),m=$("recoveryMsg");
+if(code!==RC){m.textContent="Invalid Master Recovery Code.";return}
+if(!n){m.textContent="Please enter your Teacher Name.";return}
+if(np.length<4){m.textContent="New password must be at least 4 characters.";return}
+s("pp_teacher_name",n);
+s("pp_teacher_contact",c);
+s("pp_teacher_password",np);
+s("pp_teacher_unlocked","1");
+$("masterCodeInput").value="";
+$("resetNewPassword").value="";
+initTeacher();
+}
+function lockTeacher(){s("pp_teacher_unlocked","0");cancelEditTopic();initTeacher()}
+function updateTeacherProfile(){
+var nn=$("editTeacherName").value.trim(),nc=$("editTeacherContact").value.trim(),np=$("newTeacherPassword").value.trim(),m=$("passChangeMsg");
+if(!nn){alert("Teacher name cannot be empty.");return}
+if(np&&np.length<4){alert("Password must be at least 4 characters.");return}
+s("pp_teacher_name",nn);
+s("pp_teacher_contact",nc);
+if(np)s("pp_teacher_password",np);
+$("newTeacherPassword").value="";
+$("activeTeacherLabel").textContent="Teacher: "+nn+(nc?" • 📞 "+nc:"");
+m.textContent="Teacher profile updated successfully!";
+}
+
+/* ===== TEACHER LEADERBOARD & DELETE ===== */
+function renderTeacherLeaderboard(){
+var summaryEl=$("teacherLbSummary"),listEl=$("teacherScoresList");
+if(!summaryEl||!listEl)return;
+var clsSel=$("tLbClass")?$("tLbClass").value:"";
+var subSel=$("tLbSubject")?$("tLbSubject").value:"";
+var secSel=$("tLbSection")?$("tLbSection").value:"all";
+if(!clsSel||!subSel){
+  summaryEl.innerHTML="<p style='color:var(--muted);margin:0'>📌 Please select Class and Subject to view the leaderboard.</p>";
+  listEl.innerHTML="<p style='color:var(--muted);margin:0'>📌 Please select Class and Subject to view scores.</p>";
+  return;
+}
+var filtered=scores.filter(function(sc){
+  var sec=sc.section||"all";
+  var secOk=(secSel==="all"||sec==="all"||sec===secSel);
+  return String(sc.class_num)===String(clsSel)&&(sc.subject||"")===subSel&&secOk;
+});
+if(!filtered.length){
+  summaryEl.innerHTML="<p style='color:var(--muted);margin:0'>No leaderboard scores for Class "+esc(clsSel)+" • "+esc(subSel)+".</p>";
+  listEl.innerHTML="<p style='color:var(--muted);margin:0'>No individual scores found.</p>";
+  return;
+}
+var agg=aggregateScores(filtered);
+var sh="";
+agg.slice(0,25).forEach(function(e,i){
+  var r=i+1,rc=r===1?"gold":(r===2?"silver":(r===3?"bronze":""));
+  sh+='<div class="lb-row"><span class="lb-rank '+rc+'">'+r+'</span><span class="lb-name">'+esc(e.name)+' <span class="lb-meta">('+e.quizzes+' quiz'+(e.quizzes>1?'zes':'')+')</span></span><span class="lb-score">'+e.correct+' / '+e.total+' ('+e.percent+'%)</span></div>';
+});
+summaryEl.innerHTML=sh;
+
+var lh="";
+filtered.forEach(function(sc){
+  var hasCloud=!!sc.row_id;
+  var topicLabel=sc.topic_title||(findTopic(sc.topic_id)?findTopic(sc.topic_id).title:"Topic");
+  var secLabel=(sc.section && sc.section!=="all")?(" • Sec "+sc.section):"";
+  lh+='<div class="lb-row" style="justify-content:space-between">'+
+      '<div style="min-width:0;flex:1">'+
+        '<div style="font-weight:900">'+esc((sc.student_name||"Anonymous").toUpperCase())+' <span style="color:var(--primary);font-weight:900">— '+(+sc.score||0)+'/'+(+sc.total||0)+'</span></div>'+
+        '<div style="font-size:.78rem;color:var(--muted);font-weight:800">Class '+esc(sc.class_num||"-")+secLabel+' • '+esc(sc.subject||"-")+' • '+esc(topicLabel)+(hasCloud?' • Cloud':' • Local')+'</div>'+
+      '</div>'+
+      '<button type="button" class="btn-danger" onclick="deleteSingleScore('+JSON.stringify(String(sc.row_id||""))+', '+JSON.stringify(String(sc.topic_id||""))+', '+JSON.stringify(String(sc.student_name||""))+', '+JSON.stringify(String(sc.created_at||""))+')">Delete</button>'+
+      '</div>';
+});
+listEl.innerHTML=lh;
+}
+
+function deleteSingleScore(rowId,topicId,studentName,createdAt){
+if(!confirm("Delete this student's score from the leaderboard?"))return;
+var m=$("teacherLbMsg");
+if(m){m.style.color="var(--primary)";m.textContent="Deleting score..."}
+if(topicId){
+  var loc=getLocalLB(topicId).filter(function(x){
+    return !(String(x.student_name||"")===String(studentName) && String(x.created_at||"")===String(createdAt));
+  });
+  saveLocalLB(topicId,loc);
+}
+if(rowId){
+  fetch(SU+"/rest/v1/topics?id=eq."+encodeURIComponent(rowId),{
+    method:"DELETE",
+    headers:{"apikey":SK,"Authorization":"Bearer "+SK}
+  }).then(function(){
+    if(m){m.style.color="var(--success)";m.textContent="Score deleted."}
+    loadTopicsFromCloud();
+  }).catch(function(){
+    if(m){m.style.color="var(--danger)";m.textContent="Network error while deleting."}
+  });
+}else{
+  scores=scores.filter(function(x){
+    return !(String(x.topic_id||"")===String(topicId) && String(x.student_name||"")===String(studentName) && String(x.created_at||"")===String(createdAt));
+  });
+  renderTeacherLeaderboard();
+  renderSubjectLeaderboard();
+  if(m){m.style.color="var(--success)";m.textContent="Local score deleted."}
+}
+}
+
+function deleteTeacherOwnLeaderboard(){
+var myName=getTName();
+if(!myName){alert("Teacher name not found.");return}
+if(!confirm("Delete leaderboard scores for topics assigned by you ("+myName+")?"))return;
+var myTopics={};
+topics.forEach(function(t){
+  var p=unpack(t.content);
+  if((p.teacher||"")===myName)myTopics[String(t.id)]=true;
+});
+var targets=scores.filter(function(sc){return myTopics[String(sc.topic_id)]});
+if(!targets.length){alert("No leaderboard scores found for your own topics.");return}
+var cloudIds=targets.map(function(x){return x.row_id}).filter(Boolean);
+var m=$("teacherLbMsg");
+if(m){m.style.color="var(--primary)";m.textContent="Deleting your own leaderboard scores..."}
+var reqs=[];
+cloudIds.forEach(function(id){
+  reqs.push(fetch(SU+"/rest/v1/topics?id=eq."+encodeURIComponent(id),{
+    method:"DELETE",headers:{"apikey":SK,"Authorization":"Bearer "+SK}
+  }));
+});
+Promise.all(reqs).then(function(){
+  try{
+    for(var i=localStorage.length-1;i>=0;i--){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf("pp_lb_")===0)localStorage.removeItem(k);
+    }
+  }catch(e){}
+  if(m){m.style.color="var(--success)";m.textContent="Your own leaderboard scores deleted."}
+  loadTopicsFromCloud();
+}).catch(function(){
+  if(m){m.style.color="var(--danger)";m.textContent="Some scores could not be deleted."}
+});
+}
+
+function deleteFilteredLeaderboard(){
+var clsSel=$("tLbClass")?$("tLbClass").value:"";
+var subSel=$("tLbSubject")?$("tLbSubject").value:"";
+var secSel=$("tLbSection")?$("tLbSection").value:"all";
+if(!clsSel||!subSel){alert("Please select Class and Subject first.");return}
+if(!confirm("Delete leaderboard scores for the selected Class/Subject/Section filter?"))return;
+var targets=scores.filter(function(sc){
+  var sec=sc.section||"all";
+  var secOk=(secSel==="all"||sec==="all"||sec===secSel);
+  return String(sc.class_num)===String(clsSel)&&(sc.subject||"")===subSel&&secOk;
+});
+if(!targets.length){alert("No matching scores found.");return}
+var cloudIds=targets.map(function(x){return x.row_id}).filter(Boolean);
+var m=$("teacherLbMsg");
+if(m){m.style.color="var(--primary)";m.textContent="Deleting "+targets.length+" score(s)..."}
+var reqs=[];
+cloudIds.forEach(function(id){
+  reqs.push(fetch(SU+"/rest/v1/topics?id=eq."+encodeURIComponent(id),{
+    method:"DELETE",headers:{"apikey":SK,"Authorization":"Bearer "+SK}
+  }));
+});
+Promise.all(reqs).then(function(){
+  try{
+    for(var i=localStorage.length-1;i>=0;i--){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf("pp_lb_")===0)localStorage.removeItem(k);
+    }
+  }catch(e){}
+  if(m){m.style.color="var(--success)";m.textContent="Filtered scores deleted."}
+  loadTopicsFromCloud();
+}).catch(function(){
+  if(m){m.style.color="var(--danger)";m.textContent="Some scores could not be deleted."}
+});
+}
+
+function clearAllLeaderboard(){
+if(!confirm("Delete the ENTIRE leaderboard for all students? This cannot be undone."))return;
+var m=$("teacherLbMsg");
+if(m){m.style.color="var(--primary)";m.textContent="Clearing entire leaderboard..."}
+fetch(SU+"/rest/v1/topics?subject=eq."+encodeURIComponent(QS),{
+  method:"DELETE",
+  headers:{"apikey":SK,"Authorization":"Bearer "+SK}
+}).then(function(){
+  try{
+    for(var i=localStorage.length-1;i>=0;i--){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf("pp_lb_")===0)localStorage.removeItem(k);
+    }
+  }catch(e){}
+  scores=[];
+  renderTeacherLeaderboard();
+  renderSubjectLeaderboard();
+  renderLBForTopic(curTid);
+  if(m){m.style.color="var(--success)";m.textContent="Entire leaderboard cleared."}
+  loadTopicsFromCloud();
+}).catch(function(){
+  if(m){m.style.color="var(--danger)";m.textContent="Failed to clear leaderboard. Check network/permissions."}
+});
+}
+
+function loadTopicsFromCloud(){
+fetch(SU+"/rest/v1/topics?select=*&order=created_at.desc",{headers:{"apikey":SK,"Authorization":"Bearer "+SK}})
+.then(function(r){loadError=r.ok?"":"error "+r.status;return r.json()})
+.then(function(data){
+  if(Array.isArray(data)){
+    raw=data;
+    s("pp_topics_cache",JSON.stringify(data));
+  }else{
+    raw=JSON.parse(g("pp_topics_cache")||"[]");
+  }
+  splitData();
+  updateTeacherFilterOptions();
+  renderStudentTopics();
+  renderStudentNotices();
+  renderTeacherTopics();
+  renderTeacherNotices();
+  renderTeacherLeaderboard();
+  renderSubjectLeaderboard();
+  if(curTid)renderLBForTopic(curTid);
+}).catch(function(){
+  loadError="no connection";
+  raw=JSON.parse(g("pp_topics_cache")||"[]");
+  splitData();
+  updateTeacherFilterOptions();
+  renderStudentTopics();
+  renderStudentNotices();
+  renderTeacherTopics();
+  renderTeacherNotices();
+  renderTeacherLeaderboard();
+  renderSubjectLeaderboard();
+  if(curTid)renderLBForTopic(curTid);
+});
+}
+function updateTeacherFilterOptions(){
+var sel=$("filterTeacher");if(!sel)return;
+var cur=sel.value||"all",ts={};
+topics.forEach(function(t){var p=unpack(t.content);if(p.teacher)ts[p.teacher]=true});
+var h='<option value="all">All teachers</option>';
+Object.keys(ts).sort().forEach(function(t){h+='<option value="'+esc(t)+'">'+esc(t)+'</option>'});
+sel.innerHTML=h;
+sel.value=ts[cur]?cur:"all";
+}
+function addQuestionField(pre){
+var c=$("quizBuilderList"),idx=c.children.length+1,d=document.createElement("div");
+d.className="q-builder-box";
+var qt=pre&&pre.q?pre.q:"",op=pre&&pre.options?pre.options:["","","",""],a=pre&&typeof pre.answer==="number"?pre.answer:0;
+d.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:.4rem"><strong>Question '+idx+'</strong><button type="button" class="btn-danger" onclick="this.parentElement.parentElement.remove()">Remove</button></div>'+
+'<input type="text" class="qb-q" placeholder="Enter question text"/>'+
+'<input type="text" class="qb-opt0" placeholder="Option A"/>'+
+'<input type="text" class="qb-opt1" placeholder="Option B"/>'+
+'<input type="text" class="qb-opt2" placeholder="Option C"/>'+
+'<input type="text" class="qb-opt3" placeholder="Option D"/>'+
+'<label class="field-lbl">Correct Option</label>'+
+'<select class="qb-ans"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select>';
+c.appendChild(d);
+d.querySelector(".qb-q").value=qt;
+d.querySelector(".qb-opt0").value=op[0]||"";
+d.querySelector(".qb-opt1").value=op[1]||"";
+d.querySelector(".qb-opt2").value=op[2]||"";
+d.querySelector(".qb-opt3").value=op[3]||"";
+d.querySelector(".qb-ans").value=String(a);
+}
+
+function editTopic(id){
+var t=findTopic(id);if(!t)return;
+editId=t.id;
+var p=unpack(t.content);
+fillTopicSelects();
+var clsVal=String(t.class_num||""),subVal=t.subject||"";
+var secVal=p.section||"all";
+var tc=$("topicClass"),ts=$("topicSubject"),tsec=$("topicSection");
+if(clsVal&&!Array.prototype.some.call(tc.options,function(o){return o.value===clsVal})){
+  tc.innerHTML+='<option value="'+esc(clsVal)+'">Class '+esc(clsVal)+'</option>';
+}
+if(subVal&&!Array.prototype.some.call(ts.options,function(o){return o.value===subVal})){
+  ts.innerHTML+='<option value="'+esc(subVal)+'">'+esc(subVal)+'</option>';
+}
+$("topicTitle").value=t.title||"";
+tc.value=clsVal;
+ts.value=subVal;
+if(tsec){
+  if(secVal&&!Array.prototype.some.call(tsec.options,function(o){return o.value===secVal})){
+    tsec.innerHTML+='<option value="'+esc(secVal)+'">Section '+esc(secVal)+'</option>';
+  }
+  tsec.value=secVal;
+}
+$("topicBody").value=p.lesson||"";
+$("topicWork").value=p.work||"";
+
+curTopicImage=p.image||"";
+if(curTopicImage&&curTopicImage.indexOf("data:image/")===0)$("topicImageUrl").value="";
+else $("topicImageUrl").value=curTopicImage||"";
+if($("topicImageFile"))$("topicImageFile").value="";
+updateTopicImagePreview();
+
+curTopicPdf=p.pdf||"";
+if(curTopicPdf&&curTopicPdf.indexOf("data:application/pdf")===0)$("topicPdfUrl").value="";
+else $("topicPdfUrl").value=curTopicPdf||"";
+if($("topicPdfFile"))$("topicPdfFile").value="";
+updateTopicPdfPreview();
+
+$("quizBuilderList").innerHTML="";
+if(t.quiz&&t.quiz.length)t.quiz.forEach(function(q){addQuestionField(q)});
+$("publishBtn").textContent="Update Topic & Work";
+$("cancelEditBtn").classList.remove("hidden");
+$("topicFormHeading").textContent="Edit Topic / Assigned Work";
+var m=$("publishMsg");
+m.style.color="var(--primary)";
+m.textContent="Editing: "+t.title+" — change the Assigned Work, picture, PDF, section, or lesson, then tap Update Topic & Work.";
+$("topicFormCard").scrollIntoView({behavior:"smooth"});
+}
+function cancelEditTopic(){
+editId=null;
+$("topicTitle").value="";
+$("topicBody").value="";
+$("topicWork").value="";
+$("quizBuilderList").innerHTML="";
+removeTopicImage();
+removeTopicPdf();
+fillTopicSelects();
+$("topicClass").value="";
+$("topicSubject").value="";
+if($("topicSection"))$("topicSection").value="all";
+$("publishMsg").textContent="";
+$("publishBtn").textContent="Publish & Assign";
+$("cancelEditBtn").classList.add("hidden");
+$("topicFormHeading").textContent="Add Topic, Picture, PDF, Work & Quiz";
+}
+function publishTopic(){
+var title=$("topicTitle").value.trim(),cls=$("topicClass").value,sub=$("topicSubject").value;
+var sec=$("topicSection")?$("topicSection").value:"all";
+var body=$("topicBody").value.trim(),work=$("topicWork").value.trim();
+var tn=getTName()||"Teacher",tc=getTContact()||"",m=$("publishMsg"),btn=$("publishBtn");
+if(!title||!cls||!sub||!body){m.style.color="var(--danger)";m.textContent="Please fill in Title, Class, Subject, and Lesson material.";return}
+var quiz=[];
+document.querySelectorAll(".q-builder-box").forEach(function(b){
+  var q=b.querySelector(".qb-q").value.trim();
+  var o=[b.querySelector(".qb-opt0").value.trim(),b.querySelector(".qb-opt1").value.trim(),b.querySelector(".qb-opt2").value.trim(),b.querySelector(".qb-opt3").value.trim()].filter(Boolean);
+  var a=parseInt(b.querySelector(".qb-ans").value,10);
+  if(q&&o.length>=2)quiz.push({q:q,options:o,answer:a});
+});
+var img=curTopicImage||"";
+var pdf=curTopicPdf||"";
+var pc=pack(body,work,tn,tc,img,pdf,sec);
+btn.disabled=true;
+btn.textContent=editId?"Updating...":"Publishing...";
+function postN(){return fetch(SU+"/rest/v1/topics",{method:"POST",headers:{"apikey":SK,"Authorization":"Bearer "+SK,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({title:title,class_num:cls,subject:sub,content:pc,quiz:quiz})})}
+function postP(){return fetch(SU+"/rest/v1/topics",{method:"POST",headers:{"apikey":SK,"Authorization":"Bearer "+SK,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({title:PK,class_num:cls||"1",subject:QS,content:PK+JSON.stringify({title:title,class_num:cls,subject:sub,content:pc,quiz:quiz}),quiz:[]})})}
+function delOld(){return fetch(SU+"/rest/v1/topics?id=eq."+editId,{method:"DELETE",headers:{"apikey":SK,"Authorization":"Bearer "+SK}})}
+if(editId){
+  fetch(SU+"/rest/v1/topics?id=eq."+editId,{method:"PATCH",headers:{"apikey":SK,"Authorization":"Bearer "+SK,"Content-Type":"application/json","Prefer":"return=representation"},body:JSON.stringify({title:title,class_num:cls,subject:sub,content:pc,quiz:quiz})})
+  .then(function(r){
+    if(r.ok)return r.json().then(function(rows){return{ok:rows.length>0,status:"no change: database blocked the update"}});
+    return delOld().then(function(){
+      return postN().then(function(r2){
+        if(r2.ok)return{ok:true};
+        return postP().then(function(r3){return{ok:r3.ok,status:r3.status}});
+      });
+    });
+  }).then(function(o){
+    btn.disabled=false;
+    btn.textContent="Update Topic & Work";
+    if(o.ok){
+      cancelEditTopic();
+      m.style.color="var(--success)";
+      m.textContent="Updated successfully by "+tn+"!";
+      loadTopicsFromCloud();
+    }else{
+      m.style.color="var(--danger)";
+      m.textContent="Update failed (HTTP "+o.status+")";
+    }
+  }).catch(function(){
+    btn.disabled=false;
+    btn.textContent="Update Topic & Work";
+    m.style.color="var(--danger)";
+    m.textContent="Network error while updating.";
+  });
+}else{
+  postN().then(function(r){
+    if(r.ok)return{ok:true};
+    return postP().then(function(r2){return{ok:r2.ok,status:r2.status}});
+  }).then(function(o){
+    btn.disabled=false;
+    btn.textContent="Publish & Assign";
+    if(o.ok){
+      clearTopicForm();
+      m.style.color="var(--success)";
+      m.textContent="Published by "+tn+"! Students can now view this topic, picture, PDF & work.";
+      loadTopicsFromCloud();
+    }else{
+      m.style.color="var(--danger)";
+      m.textContent="Upload error (HTTP "+o.status+"). Check Supabase permissions.";
+    }
+  }).catch(function(){
+    btn.disabled=false;
+    btn.textContent="Publish & Assign";
+    m.style.color="var(--danger)";
+    m.textContent="Network error while publishing.";
+  });
+}
+}
+function clearTopicForm(){
+if(editId){cancelEditTopic();return}
+$("topicTitle").value="";
+$("topicBody").value="";
+$("topicWork").value="";
+$("quizBuilderList").innerHTML="";
+removeTopicImage();
+removeTopicPdf();
+fillTopicSelects();
+$("topicClass").value="";
+$("topicSubject").value="";
+if($("topicSection"))$("topicSection").value="all";
+$("publishMsg").textContent="";
+}
+function deleteTopic(id){
+if(!confirm("Delete this topic and assigned work for all students?"))return;
+fetch(SU+"/rest/v1/topics?id=eq."+id,{method:"DELETE",headers:{"apikey":SK,"Authorization":"Bearer "+SK}})
+.then(function(){
+  if(editId==id)cancelEditTopic();
+  loadTopicsFromCloud();
+});
+}
+function renderTeacherTopics(){
+var list=$("teacherTopicsList");
+if(!topics.length){list.innerHTML="<p style='color:var(--muted)'>No topics uploaded yet.</p>";return}
+var h="";
+topics.forEach(function(t){
+  var p=unpack(t.content),
+  tb=p.teacher?'<span class="badge badge-teacher">By '+esc(p.teacher)+'</span>':"",
+  cb=p.contact?'<span class="badge badge-contact">📞 '+esc(p.contact)+'</span>':"",
+  wb=p.work?'<span class="badge badge-work">Work Assigned</span>':"",
+  pb=p.image?'<span class="badge badge-pic">🖼️ Picture</span>':"",
+  db=p.pdf?'<span class="badge badge-pdf">📄 PDF</span>':"",
+  sb=(p.section&&p.section!=="all")?'<span class="badge badge-sec">Section '+esc(p.section)+'</span>':"",
+  qc=t.quiz?t.quiz.length:0;
+  var thumb=p.image?'<img src="'+esc(p.image)+'" class="topic-thumb" alt="Topic picture"/>':"";
+  h+='<div class="topic-item" style="cursor:default"><div class="topic-main">'+thumb+'<div style="min-width:0"><span class="badge">Class '+esc(t.class_num)+'</span>'+sb+'<span class="badge">'+esc(t.subject)+'</span>'+tb+cb+wb+pb+db+'<div style="font-weight:800;margin-top:.35rem">'+esc(t.title)+'</div><div style="font-size:.82rem;color:var(--muted);font-weight:700">'+qc+' quiz questions</div></div></div><div class="topic-actions"><button type="button" class="btn-outline" style="padding:.4rem .65rem;font-size:.84rem" onclick="editTopic(&quot;'+esc(t.id)+'&quot;)">Edit</button><button type="button" class="btn-danger" onclick="deleteTopic(&quot;'+esc(t.id)+'&quot;)">Delete</button></div></div>';
+});
+list.innerHTML=h;
+}
+function renderStudentTopics(){
+var cls=$("filterClass").value,sub=$("filterSubject").value,tch=$("filterTeacher").value;
+var secSel=$("filterSection")?$("filterSection").value:"all";
+var c=$("topicsContainer"),f=[];
+if(cls==="all"||secSel==="all"||sub==="all"){c.innerHTML="<p style='color:var(--muted)'>Please select your Class, Section and Subject to see your work.</p>";return}
+topics.forEach(function(t){
+  var p=unpack(t.content);
+  var sec=p.section||"all";
+  var secOk=(secSel==="all"||sec==="all"||sec===secSel);
+  if((cls==="all"||String(t.class_num)===String(cls))&&secOk&&(sub==="all"||t.subject===sub)&&(tch==="all"||p.teacher===tch))f.push(t);
+});
+var names={};f.forEach(function(t){var n=unpack(t.content).teacher;if(n)names[n]=1});
+var nl=Object.keys(names).sort().join(", ");
+if(!f.length&&loadError){c.innerHTML="<p style='color:var(--danger)'>Could not load lessons ("+esc(loadError)+"). Check the internet, then tap Refresh.</p>";return}
+if(!f.length){c.innerHTML="<p style='color:var(--muted)'>No topics available yet for this selection.</p>";return}
+var h=nl?'<p style="font-weight:800">👩‍🏫 Teacher: '+esc(nl)+'</p>':"";
+f.forEach(function(t){
+  var p=unpack(t.content),
+  tb=p.teacher?'<span class="badge badge-teacher">By '+esc(p.teacher)+'</span>':"",
+  cb=p.contact?'<span class="badge badge-contact">📞 '+esc(p.contact)+'</span>':"",
+  wb=p.work?'<span class="badge badge-work">Work Assigned</span>':"",
+  pb=p.image?'<span class="badge badge-pic">🖼️ Picture</span>':"",
+  db=p.pdf?'<span class="badge badge-pdf">📄 PDF</span>':"",
+  sb=(p.section&&p.section!=="all")?'<span class="badge badge-sec">Section '+esc(p.section)+'</span>':"";
+  var thumb=p.image?'<img src="'+esc(p.image)+'" class="topic-thumb" alt="Topic picture"/>':"";
+  h+='<div class="topic-item" onclick="openLesson(&quot;'+esc(t.id)+'&quot;)"><div class="topic-main">'+thumb+'<div style="min-width:0"><span class="badge">Class '+esc(t.class_num)+'</span>'+sb+'<span class="badge">'+esc(t.subject)+'</span>'+tb+cb+wb+pb+db+'<div style="font-weight:800;margin-top:.35rem">'+esc(t.title)+'</div></div></div><span style="color:var(--primary);font-weight:900;white-space:nowrap">Open →</span></div>';
+});
+c.innerHTML=h;
+}
+function openLesson(id){
+var t=findTopic(id);if(!t)return;
+curTid=id;
+ans={};
+var p=unpack(t.content);
+$("studentTopicListCard").classList.add("hidden");
+$("subjectLbCard").classList.add("hidden");
+$("studentLessonCard").classList.remove("hidden");
+var secText=(p.section&&p.section!=="all")?(" • Sec "+p.section):"";
+$("viewBadgeClass").textContent="Class "+t.class_num+secText;
+$("viewBadgeSubject").textContent=t.subject;
+var tb=$("viewBadgeTeacher");
+if(p.teacher){
+  var ch="";
+  if(p.contact){
+    var tel=p.contact.replace(/[^0-9+]/g,"");
+    ch=' • 📞 <a href="tel:'+esc(tel)+'" style="color:inherit;text-decoration:underline;font-weight:800">'+esc(p.contact)+'</a>';
+  }
+  tb.innerHTML="Assigned by "+esc(p.teacher)+ch;
+  tb.classList.remove("hidden");
+}else tb.classList.add("hidden");
+$("viewTitle").textContent=t.title;
+
+var vw=$("viewImageWrap"),vi=$("viewImage");
+if(p.image&&p.image.trim()){
+  vi.src=p.image.trim();
+  vw.classList.remove("hidden");
+}else{
+  vi.removeAttribute("src");
+  vw.classList.add("hidden");
+}
+
+var pdfWrap=$("viewPdfWrap"),pdfUrl=(p.pdf||"").trim();
+pdfWrap.classList.toggle("hidden",!pdfUrl);
+$("viewPdfOpenBtn").onclick=function(){openViewer("pdf",pdfUrl)};
+vi.onclick=function(){openViewer("image",vi.src)};
+vi.style.cursor="zoom-in";
+
+$("viewContent").textContent=p.lesson;
+var ws=$("viewWorkSection");
+if(p.work){$("viewWorkText").textContent=p.work;ws.classList.remove("hidden")}
+else ws.classList.add("hidden");
+$("studentNoteInput").value=g("pp_note_"+id)||"";
+$("noteSavedMsg").textContent="";
+$("quizScoreMsg").textContent="";
+var qc=$("studentQuizContainer"),sb=$("submitQuizBtn");
+if(!t.quiz||!t.quiz.length){
+  qc.innerHTML="<p style='color:var(--muted)'>No quiz added for this topic yet.</p>";
+  sb.classList.add("hidden");
+}else{
+  sb.classList.remove("hidden");
+  var qh="";
+  t.quiz.forEach(function(q,qi){
+    qh+='<div style="margin-bottom:1.1rem" id="qblock-'+qi+'"><p style="font-weight:900;margin-bottom:.5rem">'+(qi+1)+'. '+esc(q.q)+'</p>';
+    q.options.forEach(function(o,oi){
+      qh+='<button type="button" class="quiz-option" id="opt-'+qi+'-'+oi+'" onclick="selectOption('+qi+','+oi+')">'+esc(o)+'</button>';
+    });
+    qh+='</div>';
+  });
+  qc.innerHTML=qh;
+}
+updateNameUI();
+renderLBForTopic(id);
+window.scrollTo(0,0);
+}
+function closeLesson(){
+$("studentLessonCard").classList.add("hidden");
+$("studentTopicListCard").classList.remove("hidden");
+$("subjectLbCard").classList.remove("hidden");
+}
+function saveStudentNote(){
+if(!curTid)return;
+s("pp_note_"+curTid,$("studentNoteInput").value);
+$("noteSavedMsg").textContent="Your written work has been saved on this device!";
+}
+function selectOption(qi,oi){
+ans[qi]=oi;
+document.querySelectorAll("#qblock-"+qi+" .quiz-option").forEach(function(b,i){
+  b.classList.toggle("selected",i===oi);
+});
+}
+function submitQuiz(){
+var t=findTopic(curTid);if(!t||!t.quiz)return;
+var nm=getStudentName(),m=$("quizScoreMsg");
+if(!nm){m.style.color="var(--danger)";m.textContent="Please enter your name at the top of the Student tab first, then submit.";return}
+var sc=0;
+t.quiz.forEach(function(q,qi){
+  var ch=ans[qi];
+  q.options.forEach(function(o,oi){
+    var b=$("opt-"+qi+"-"+oi);
+    b.classList.remove("selected");
+    if(oi===q.answer)b.classList.add("correct");
+    else if(ch===oi)b.classList.add("wrong");
+  });
+  if(ch===q.answer)sc++;
+});
+m.style.color="var(--primary)";
+m.textContent=nm+", you scored "+sc+" out of "+t.quiz.length+"!";
+saveQuizScore(curTid,nm,sc,t.quiz.length);
+}
+
+/* ===== FULL SCREEN VIEWER ===== */
+var viewerRun=0;
+function hideViewer(){viewerRun++;var v=$("ppViewer");if(v)v.remove();document.body.style.overflow=""}
+function closeViewer(){if(history.state&&history.state.ppViewer)history.back();else hideViewer()}
+window.addEventListener("popstate",hideViewer);
+function loadPdfJs(){
+  if(window.pdfjsLib)return Promise.resolve();
+  return new Promise(function(ok,no){
+    var e=document.createElement("script");
+    e.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    e.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";ok()};
+    e.onerror=function(){e.remove();no()};
+    document.head.appendChild(e);
+  });
+}
+function openViewer(type,url){
+  hideViewer();
+  var run=viewerRun,v=document.createElement("div"),x=document.createElement("button"),body=document.createElement("div");
+  v.id="ppViewer";
+  v.style.cssText="position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#111;color:#fff;display:flex;flex-direction:column";
+  x.type="button";x.textContent="✕ Close";x.onclick=closeViewer;
+  x.style.cssText="align-self:flex-end;margin:10px;padding:10px 16px;font:bold 16px system-ui;background:#fff;color:#111;border:0;border-radius:8px";
+  body.style.cssText="flex:1;overflow:auto;text-align:center";
+  v.appendChild(x);v.appendChild(body);document.body.appendChild(v);
+  document.body.style.overflow="hidden";
+  history.pushState({ppViewer:1},"");
+  if(type==="image"){
+    var im=document.createElement("img");im.src=url;im.alt="Topic picture";
+    im.style.cssText="width:100%;height:100%;object-fit:contain";
+    body.appendChild(im);return;
+  }
+  body.textContent="Opening PDF…";
+  loadPdfJs().then(function(){
+    var src={isEvalSupported:false};
+    if(url.indexOf("data:")===0){
+      var bin=atob(url.split(",")[1]),bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      src.data=bytes;
+    }else src.url=url;
+    return pdfjsLib.getDocument(src).promise;
+  }).then(function(pdf){
+    body.textContent="";
+    function page(n){
+      if(n>pdf.numPages||run!==viewerRun)return;
+      return pdf.getPage(n).then(function(pg){
+        var w=Math.min(body.clientWidth,900),vp=pg.getViewport({scale:1});
+        var view=pg.getViewport({scale:w/vp.width*Math.min(window.devicePixelRatio||1,2)});
+        var cv=document.createElement("canvas");cv.width=view.width;cv.height=view.height;
+        cv.style.cssText="width:100%;max-width:900px;display:block;margin:0 auto 8px;background:#fff";
+        body.appendChild(cv);
+        return pg.render({canvasContext:cv.getContext("2d"),viewport:view}).promise.then(function(){return page(n+1)});
+      });
+    }
+    return page(1);
+  }).catch(function(){
+    if(run!==viewerRun)return;
+    body.textContent="This PDF could not be shown here. Check the internet and try again.";
+    if(url.indexOf("http")===0){
+      var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Open the PDF link";
+      a.style.cssText="display:block;color:#9cf;margin-top:16px";body.appendChild(a);
+    }
+  });
+}
+
+fillSelects();
+applyCfg(true);
+syncStudentNoticeFilterValues();
+initTeacher();
+updateNameUI();
+loadTopicsFromCloud();
+renderStudentNotices();
+renderSubjectLeaderboard();
+renderTeacherLeaderboard();
+renderTeacherNotices();
+switchTab('student');
+setInterval(loadTopicsFromCloud,60000);
+</script>
+</body>
+</html>
